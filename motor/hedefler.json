@@ -1,0 +1,329 @@
+{
+ "kurgu": {
+  "sure_medyan": [
+   1.2,
+   2.2,
+   "Çekim süresi, ortanca (sn)"
+  ],
+  "sure_p10": [
+   0.6,
+   1.2,
+   "En kısa çekimler, %10 (sn)"
+  ],
+  "sure_p90": [
+   2.8,
+   4.5,
+   "Uzun çekimler, %90 (sn)"
+  ],
+  "dakikada_cekim": [
+   22,
+   37,
+   "Dakikada çekim"
+  ],
+  "uzun_cekim_oran": [
+   0,
+   12,
+   "4,5 sn'den uzun çekim (%)"
+  ],
+  "kamera_hareketli_oran": [
+   50,
+   80,
+   "Kamerası hareketli çekim (%)"
+  ]
+ },
+ "kare": {
+  "el": {
+   "fon_kesk": {
+    "ad": "Fon keskinliği",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 0.18,
+    "toi_medyan": 0.13,
+    "tolerans": 0.1,
+    "duzeltme_az": "Fon fazla flu.",
+    "duzeltme_cok": "Fon gereğinden keskin. El yakın planında güçlü, yüz planında hafif flu ver; karakteri bulanıklaştırma.",
+    "kare_sayisi": 2
+   },
+   "fon_olu": {
+    "ad": "Fondaki dümdüz alan (%)",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 34.98,
+    "toi_medyan": 25.93,
+    "tolerans": 20,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Fon düz renk bloklarından oluşuyor. Boyalı doku, ışık geçişi ve gölge ekle.",
+    "kare_sayisi": 2
+   },
+   "ten_L": {
+    "ad": "Ten parlaklığı (L)",
+    "agirlik": 2,
+    "alt": 96.83,
+    "ust": 999,
+    "toi_medyan": 97.91,
+    "tolerans": 5,
+    "duzeltme_az": "Ten gri-mora kaçmış. Işıkta neredeyse beyaz yap (L 98), gölgeyi hafif lavanta bırak.",
+    "duzeltme_cok": "",
+    "kare_sayisi": 3
+   },
+   "cizgi_b": {
+    "ad": "Çizgi rengi, mavi yönü (Lab b)",
+    "agirlik": 2,
+    "alt": -999,
+    "ust": -16.48,
+    "toi_medyan": -23.64,
+    "tolerans": 12,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Çizgi siyaha ya da kahveye kaçmış. Koyu çivit moru kullan, el çiziminde #4B2F66, yüzde #2A0F63 civarı.",
+    "kare_sayisi": 3
+   },
+   "cizgi_a": {
+    "ad": "Çizgi rengi, kırmızı yönü (Lab a)",
+    "agirlik": 1,
+    "alt": 12.02,
+    "ust": 27.08,
+    "toi_medyan": 19.89,
+    "tolerans": 12,
+    "duzeltme_az": "Çizgide mor az.",
+    "duzeltme_cok": "Çizgi fazla erguvan.",
+    "kare_sayisi": 3
+   },
+   "cizgi_en": {
+    "ad": "Çizgi kalınlığı (kare eninin %'si)",
+    "agirlik": 2,
+    "alt": 0.29,
+    "ust": 0.37,
+    "toi_medyan": 0.33,
+    "tolerans": 0.2,
+    "duzeltme_az": "Çizgi fazla ince.",
+    "duzeltme_cok": "Çizgi fazla kalın. 1920 genişlikte elde yaklaşık 6, yüzde 10 piksel yap.",
+    "kare_sayisi": 3
+   },
+   "kontrast": {
+    "ad": "Kontrast (L sapması)",
+    "agirlik": 1,
+    "alt": 14.03,
+    "ust": 32.21,
+    "toi_medyan": 23.88,
+    "tolerans": 8,
+    "duzeltme_az": "Görüntü yassı. Işık-gölge farkını aç.",
+    "duzeltme_cok": "Kontrast fazla sert.",
+    "kare_sayisi": 3
+   },
+   "doygunluk": {
+    "ad": "Doygunluk (kroma)",
+    "agirlik": 1,
+    "alt": 14.88,
+    "ust": 35.53,
+    "toi_medyan": 20.15,
+    "tolerans": 12,
+    "duzeltme_az": "Renkler soluk.",
+    "duzeltme_cok": "Renkler fazla doygun.",
+    "kare_sayisi": 3
+   },
+   "ozne_alani": {
+    "ad": "Karakterin kapladığı alan (%)",
+    "agirlik": 1,
+    "alt": 9.7,
+    "ust": 92.17,
+    "toi_medyan": 44.24,
+    "tolerans": 20,
+    "duzeltme_az": "Karakter küçük kalmış. Kamerayı yaklaştır.",
+    "duzeltme_cok": "Karakter kareyi boğuyor.",
+    "kare_sayisi": 3
+   }
+  },
+  "yuz": {
+   "fon_kesk": {
+    "ad": "Fon keskinliği",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 0.32,
+    "toi_medyan": 0.28,
+    "tolerans": 0.1,
+    "duzeltme_az": "Fon fazla flu.",
+    "duzeltme_cok": "Fon gereğinden keskin. El yakın planında güçlü, yüz planında hafif flu ver; karakteri bulanıklaştırma.",
+    "kare_sayisi": 5
+   },
+   "fon_olu": {
+    "ad": "Fondaki dümdüz alan (%)",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 15.21,
+    "toi_medyan": 1.67,
+    "tolerans": 20,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Fon düz renk bloklarından oluşuyor. Boyalı doku, ışık geçişi ve gölge ekle.",
+    "kare_sayisi": 5
+   },
+   "ten_L": {
+    "ad": "Ten parlaklığı (L)",
+    "agirlik": 2,
+    "alt": 96.74,
+    "ust": 999,
+    "toi_medyan": 99.88,
+    "tolerans": 5,
+    "duzeltme_az": "Ten gri-mora kaçmış. Işıkta neredeyse beyaz yap (L 98), gölgeyi hafif lavanta bırak.",
+    "duzeltme_cok": "",
+    "kare_sayisi": 6
+   },
+   "cizgi_b": {
+    "ad": "Çizgi rengi, mavi yönü (Lab b)",
+    "agirlik": 2,
+    "alt": -999,
+    "ust": -24.99,
+    "toi_medyan": -47.47,
+    "tolerans": 12,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Çizgi siyaha ya da kahveye kaçmış. Koyu çivit moru kullan, el çiziminde #4B2F66, yüzde #2A0F63 civarı.",
+    "kare_sayisi": 6
+   },
+   "cizgi_a": {
+    "ad": "Çizgi rengi, kırmızı yönü (Lab a)",
+    "agirlik": 1,
+    "alt": 21.06,
+    "ust": 44.67,
+    "toi_medyan": 38.37,
+    "tolerans": 12,
+    "duzeltme_az": "Çizgide mor az.",
+    "duzeltme_cok": "Çizgi fazla erguvan.",
+    "kare_sayisi": 6
+   },
+   "cizgi_en": {
+    "ad": "Çizgi kalınlığı (kare eninin %'si)",
+    "agirlik": 2,
+    "alt": 0.51,
+    "ust": 0.65,
+    "toi_medyan": 0.55,
+    "tolerans": 0.2,
+    "duzeltme_az": "Çizgi fazla ince.",
+    "duzeltme_cok": "Çizgi fazla kalın. 1920 genişlikte elde yaklaşık 6, yüzde 10 piksel yap.",
+    "kare_sayisi": 6
+   },
+   "kontrast": {
+    "ad": "Kontrast (L sapması)",
+    "agirlik": 1,
+    "alt": 20.78,
+    "ust": 29.45,
+    "toi_medyan": 25.05,
+    "tolerans": 8,
+    "duzeltme_az": "Görüntü yassı. Işık-gölge farkını aç.",
+    "duzeltme_cok": "Kontrast fazla sert.",
+    "kare_sayisi": 6
+   },
+   "doygunluk": {
+    "ad": "Doygunluk (kroma)",
+    "agirlik": 1,
+    "alt": 14.15,
+    "ust": 41.81,
+    "toi_medyan": 20.81,
+    "tolerans": 12,
+    "duzeltme_az": "Renkler soluk.",
+    "duzeltme_cok": "Renkler fazla doygun.",
+    "kare_sayisi": 6
+   },
+   "ozne_alani": {
+    "ad": "Karakterin kapladığı alan (%)",
+    "agirlik": 1,
+    "alt": 30.97,
+    "ust": 63.17,
+    "toi_medyan": 44.01,
+    "tolerans": 20,
+    "duzeltme_az": "Karakter küçük kalmış. Kamerayı yaklaştır.",
+    "duzeltme_cok": "Karakter kareyi boğuyor.",
+    "kare_sayisi": 6
+   }
+  },
+  "genis": {
+   "fon_kesk": {
+    "ad": "Fon keskinliği",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 0.4,
+    "toi_medyan": 0.33,
+    "tolerans": 0.1,
+    "duzeltme_az": "Fon fazla flu.",
+    "duzeltme_cok": "Fon gereğinden keskin. El yakın planında güçlü, yüz planında hafif flu ver; karakteri bulanıklaştırma.",
+    "kare_sayisi": 9
+   },
+   "fon_olu": {
+    "ad": "Fondaki dümdüz alan (%)",
+    "agirlik": 3,
+    "alt": -999,
+    "ust": 12.63,
+    "toi_medyan": 0.77,
+    "tolerans": 20,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Fon düz renk bloklarından oluşuyor. Boyalı doku, ışık geçişi ve gölge ekle.",
+    "kare_sayisi": 9
+   },
+   "ten_L": {
+    "ad": "Ten parlaklığı (L)",
+    "agirlik": 2,
+    "alt": 88.23,
+    "ust": 999,
+    "toi_medyan": 100.0,
+    "tolerans": 5,
+    "duzeltme_az": "Ten gri-mora kaçmış. Işıkta neredeyse beyaz yap (L 98), gölgeyi hafif lavanta bırak.",
+    "duzeltme_cok": "",
+    "kare_sayisi": 9
+   },
+   "cizgi_b": {
+    "ad": "Çizgi rengi, mavi yönü (Lab b)",
+    "agirlik": 2,
+    "alt": -999,
+    "ust": -25.83,
+    "toi_medyan": -38.84,
+    "tolerans": 12,
+    "duzeltme_az": "",
+    "duzeltme_cok": "Çizgi siyaha ya da kahveye kaçmış. Koyu çivit moru kullan, el çiziminde #4B2F66, yüzde #2A0F63 civarı.",
+    "kare_sayisi": 5
+   },
+   "cizgi_a": {
+    "ad": "Çizgi rengi, kırmızı yönü (Lab a)",
+    "agirlik": 1,
+    "alt": 24.08,
+    "ust": 47.84,
+    "toi_medyan": 32.72,
+    "tolerans": 12,
+    "duzeltme_az": "Çizgide mor az.",
+    "duzeltme_cok": "Çizgi fazla erguvan.",
+    "kare_sayisi": 5
+   },
+   "cizgi_en": {
+    "ad": "Çizgi kalınlığı (kare eninin %'si)",
+    "agirlik": 2,
+    "alt": 0.29,
+    "ust": 0.59,
+    "toi_medyan": 0.39,
+    "tolerans": 0.2,
+    "duzeltme_az": "Çizgi fazla ince.",
+    "duzeltme_cok": "Çizgi fazla kalın. 1920 genişlikte elde yaklaşık 6, yüzde 10 piksel yap.",
+    "kare_sayisi": 5
+   },
+   "kontrast": {
+    "ad": "Kontrast (L sapması)",
+    "agirlik": 1,
+    "alt": 14.18,
+    "ust": 24.06,
+    "toi_medyan": 20.3,
+    "tolerans": 8,
+    "duzeltme_az": "Görüntü yassı. Işık-gölge farkını aç.",
+    "duzeltme_cok": "Kontrast fazla sert.",
+    "kare_sayisi": 9
+   },
+   "doygunluk": {
+    "ad": "Doygunluk (kroma)",
+    "agirlik": 1,
+    "alt": 19.25,
+    "ust": 46.5,
+    "toi_medyan": 31.5,
+    "tolerans": 12,
+    "duzeltme_az": "Renkler soluk.",
+    "duzeltme_cok": "Renkler fazla doygun.",
+    "kare_sayisi": 9
+   }
+  }
+ },
+ "gecme_puani": 85
+}

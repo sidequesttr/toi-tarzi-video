@@ -1,0 +1,15 @@
+.venv/
+.venv-oda/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# Büyük çıktı ve geçici render dosyaları
+isler/*/cikti/
+isler/*/kareler/
+isler/*/parca/
+
+# Yerel olarak saklanan örnek/render klasörleri (paylaşıma dahil değil)
+isler/gizli-egitim/
+isler/dede-zaman/

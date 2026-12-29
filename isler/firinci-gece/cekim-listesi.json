@@ -1,0 +1,95 @@
+{
+ "not": "Süreler sesteki duraklamalardan, cümle yerleri hece sayısından. Kelime kelime dinlenmedi; altyazıyı sesi dinleyen biri doğrulamalı.",
+ "cekimler": [
+  {
+   "ad": "c01",
+   "baslangic": 0.0,
+   "kare": 36,
+   "metin": "Bu fırıncı her gece bir",
+   "plan": "genis",
+   "gorunen": "Usta gece fırının önünde, elinde ekmek",
+   "fon": "genis"
+  },
+  {
+   "ad": "c02",
+   "baslangic": 1.44,
+   "kare": 57,
+   "metin": "ekmeği fazladan pişiriyor.",
+   "plan": "yuz",
+   "gorunen": "Usta sıcak ekmeği iki eliyle tutuyor, bize göz ucuyla bakıyor",
+   "fon": "firin"
+  },
+  {
+   "ad": "c03",
+   "baslangic": 3.72,
+   "kare": 62,
+   "metin": "Ama o ekmeği kimseye satmıyor.",
+   "plan": "el",
+   "gorunen": "Ustanın eli ekmeği alıp kenara çekiyor",
+   "fon": "el"
+  },
+  {
+   "ad": "c04",
+   "baslangic": 6.2,
+   "kare": 73,
+   "metin": "Çırağı Can bir gece saklanıp bekledi.",
+   "plan": "yuz",
+   "gorunen": "Can tezgâhın arkasından başını çıkarmış, gizlice bakıyor",
+   "fon": "yuz"
+  },
+  {
+   "ad": "c05",
+   "baslangic": 9.12,
+   "kare": 72,
+   "metin": "Saat dörtte kapı üç kez çalındı.",
+   "plan": "esya",
+   "gorunen": "Çalar saat dördü gösteriyor, kapı çalınca üç kez titriyor",
+   "fon": "el"
+  },
+  {
+   "ad": "c06",
+   "baslangic": 12.0,
+   "kare": 34,
+   "metin": "Usta ekmeği eşiğe",
+   "plan": "genis",
+   "gorunen": "Usta ekmeği kapıya götürüyor",
+   "fon": "genis2"
+  },
+  {
+   "ad": "c07",
+   "baslangic": 13.36,
+   "kare": 54,
+   "metin": "bıraktı ve ışığı söndürdü.",
+   "plan": "el",
+   "gorunen": "Ustanın eli feneri söndürüyor",
+   "fon": "kapi"
+  },
+  {
+   "ad": "c08",
+   "baslangic": 15.52,
+   "kare": 38,
+   "metin": "Can kapıyı açtı:",
+   "plan": "yuz",
+   "gorunen": "Can kapıyı açmış, ağzı açık kalmış",
+   "fon": "kapi"
+  },
+  {
+   "ad": "c09",
+   "baslangic": 17.04,
+   "kare": 60,
+   "metin": "karda minik ayak izleri vardı!",
+   "plan": "genis",
+   "gorunen": "Yukarıdan: karda minik ayak izleri, Can eşikte",
+   "fon": "esik"
+  },
+  {
+   "ad": "c10",
+   "baslangic": 19.44,
+   "kare": 82,
+   "metin": "Ertesi gece tepside iki ekmek duruyordu.",
+   "plan": "esya",
+   "gorunen": "Tepside iki ekmek, duman çıkıyor",
+   "fon": "tezgah"
+  }
+ ]
+}
