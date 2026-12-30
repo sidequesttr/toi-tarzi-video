@@ -26,6 +26,7 @@ if not A.taslak:  # çizim kodu değiştikten sonra yenilenmemiş kare videoya g
     if r.get("damga") != d or max(os.path.getmtime(k) for k in K) > os.path.getmtime(z): sys.exit("HATA: önce python3 toi.py bayat " + os.path.basename(IS) + ": kareler güncel kodla çizilmiş mi, bakılmamış")
 w_ = wave.open(SES)
 if abs(w_.getnframes() / w_.getframerate() - len(K) / FPS) > .2: sys.exit(f"HATA: kareler {len(K) / FPS:.2f} sn, ses {w_.getnframes() / w_.getframerate():.2f} sn: sahne.py'deki CEKIM kare sayılarının toplamı {round(w_.getnframes() / w_.getframerate() * FPS)} olmalı")
+if os.path.exists(IS + "/ses-plani.json"): import ses; SES = ses.karistir(IS)  # efekt ve müzik
 p = subprocess.Popen([ffmpeg(), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", str(FPS), "-i", "-", "-i", SES, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", A.crf, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", CIKIS], stdin=subprocess.PIPE)
 for i, k in enumerate(K):
     g = cv2.imread(k); t = i / FPS

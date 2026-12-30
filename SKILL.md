@@ -26,8 +26,9 @@ Ne istendiğine bak, ilgili adımdan gir. Tam video isteniyorsa `BASLA.md` dosya
 | 4 Karakter | `Kisi(..., yapi="daire")`, her kişiye tek güçlü renk | `referans/karakter-tarifi.md` |
 | 5 Yer | Hazır fon ya da yeni oda | `python3 toi.py fonlar`, `referans/oda-tarifi.md` |
 | 6 Çizim | Her çekim bir işlev | `referans/cekim-tarifi.md`, `referans/cizim-tarifi.md` |
-| 7 Denetim | `denetim`, `video`, `goz` | `referans/hata-defteri.md`, `GOZ-LISTESI.md` |
-| 8 Paket | Başlık, kapak, diller | `referans/kanal.md` |
+| 7 Efekt ve müzik | `ses AD --yeni`, planı doldur, `ses AD` | `referans/ses-tarifi.md` |
+| 8 Denetim | `denetim`, `video`, `goz` | `referans/hata-defteri.md`, `GOZ-LISTESI.md` |
+| 9 Paket | Başlık, kapak, diller | `referans/kanal.md` |
 
 Yarım kalan iş: `python3 toi.py durum AD`.
 
@@ -65,12 +66,13 @@ Kısa film için bir dakikanın bütçesi: 18 bel üstü, 10 geniş, 3 el, 3 nes
 
 - `referans/olculer.md`: bütün ölçüler ve sınırları
 - `referans/hikaye.md`: senaryo iskeleti, şaka kalıbı, ses
+- `referans/ses-tarifi.md`: efekt ve müzik
 - `referans/kanal.md`: kanal analizi, konu, başlık, kapak
 - `referans/analiz/v1.md` ... `v5.md`: beş videonun sahne sahne dökümü, her sahnenin ölçüsüyle
 - `referans/analiz/cekimler.csv`: 3.462 çekimin tek tek ölçüsü
 - `isler/golge-once/`: daire yapılı karakter ve bütün özel planlarla kurulmuş 21 saniyelik örnek
 - `isler/firinci-gece/`: klasik yapıyla, yeni oda çizilerek yapılmış örnek
-- `motor/`: çizim ve denetim kodu; iş yaparken değiştirilmez
+- `motor/`: çizim, denetim ve ses kodu; iş yaparken değiştirilmez
 
 ## Teslim
 

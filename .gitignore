@@ -9,6 +9,7 @@ __pycache__/
 isler/*/cikti/
 isler/*/kareler/
 isler/*/parca/
+cikti-ses/
 
 # Yerel olarak saklanan örnek/render klasörleri (paylaşıma dahil değil)
 isler/gizli-egitim/

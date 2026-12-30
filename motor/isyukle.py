@@ -6,4 +6,5 @@ if not os.path.exists(IS + "/sahne.py"): sys.exit(f"HATA: {IS} klasöründe sahn
 import sahne as S, cekirdek as C
 C.kur(S.CEKIM)
 CIKTI = os.path.join(IS, "cikti"); KARE = os.path.join(CIKTI, "kare"); os.makedirs(KARE, exist_ok=True)
-def damga(): return hashlib.md5(b"".join(open(p, "rb").read() for p in sorted(glob.glob(MOTOR + "/*.py")) + sorted(glob.glob(IS + "/*.py")))).hexdigest()
+SESCI = {"ses.py", "kurgu.py", "plan.py"}  # çizime karışmayan dosyalar: değişince kareler eskimiş sayılmaz
+def damga(): return hashlib.md5(b"".join(open(p, "rb").read() for p in sorted(p for p in glob.glob(MOTOR + "/*.py") if os.path.basename(p) not in SESCI) + sorted(glob.glob(IS + "/*.py")))).hexdigest()

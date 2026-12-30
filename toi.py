@@ -14,6 +14,8 @@
   denetim AD [cekim,cekim]      çizim hatalarını arar
   video AD [--taslak]           denetler, çizer, kurar: tek komutla mp4
   ciz AD | bayat AD | kurgu AD  video komutunun üç parçası, tek tek
+  efektler                      hazır efekt ve müziklerin adı, örnekleri cikti-ses/ içine
+  ses AD [--yeni]               ses-plani.json'daki efekt ve müziği karıştırır, düzeyleri ölçer (video da yapar)
   goz AD                        göz listesi: çekim tabloları ve evet/hayır formu
   goz AD --kontrol              formda boş ya da HAYIR kalan var mı
   olc AD                        kare ölçümü (sahne.py'deki OLC)
@@ -101,7 +103,7 @@ def durum(IS):
         if ciz: print(f"SIRADAKİ: BASLA.md {'4. ya da 6' if len(ciz) == len(L) else '7' if len(L) - len(ciz) >= 3 else '6'}. adım, ilk çizilmemiş çekim {ciz[0]}"); return 0
     if not os.path.exists(mp4) or os.path.getmtime(mp4) < os.path.getmtime(IS + "/sahne.py"): print(f"SIRADAKİ: {KOMUT} video {ad}"); return 0
     if not os.path.exists(form): print(f"SIRADAKİ: {KOMUT} goz {ad}"); return 0
-    r = kos("goz.py", IS, "--kontrol"); print("SIRADAKİ:", "BASLA.md 9. adım, formdaki satırlar" if r else "BASLA.md 10. adım, teslim"); return 0
+    r = kos("goz.py", IS, "--kontrol"); print("SIRADAKİ:", "BASLA.md 10. adım, formdaki satırlar" if r else "BASLA.md 11. adım, teslim"); return 0
 def main():
     a = sys.argv[1:]; k = a[0] if a else "yardim"; r = a[1:]
     if k in ("yardim", "-h", "--help", "help"): print(__doc__); return 0
@@ -110,8 +112,9 @@ def main():
     if os.path.exists(V) and os.path.abspath(sys.prefix) != os.path.join(B, ".venv"): return subprocess.run([V, os.path.abspath(__file__), *a]).returncode
     if k == "yeni": return yeni(r)
     if k == "fonlar": return kos("fonlar.py")
+    if k == "efektler": return kos("ses.py", None, "--ornekler")
     if k == "sina": return kos("denetim_sinama.py")
-    TEK = dict(denetim="denetim.py", ciz="ciz.py", bayat="bayat.py", kurgu="kurgu.py", olc="olc_kare.py", bak="bak.py", serit="bak.py", kisi="bak.py", goz="goz.py", izgara="fonlar.py")
+    TEK = dict(denetim="denetim.py", ciz="ciz.py", bayat="bayat.py", kurgu="kurgu.py", olc="olc_kare.py", bak="bak.py", serit="bak.py", kisi="bak.py", goz="goz.py", izgara="fonlar.py", ses="ses.py")
     if k not in TEK and k not in ("plan", "liste", "video", "oda", "durum"): dur(f"'{k}' diye komut yok. Hepsi: {KOMUT} yardim")
     if not r: dur(f"iş adı gerekli: {KOMUT} {k} AD. İşler: {', '.join(isler())}")
     IS = is_yolu(r[0]); r = r[1:]

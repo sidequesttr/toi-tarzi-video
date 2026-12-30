@@ -1,0 +1,64 @@
+{
+ "muzik": {
+  "duzey": -20,
+  "bolumler": [
+   {
+    "cekim": "c01",
+    "tarz": "neseli"
+   },
+   {
+    "cekim": "c16",
+    "tarz": "merakli"
+   },
+   {
+    "cekim": "c20",
+    "tarz": "gergin"
+   },
+   {
+    "cekim": "c22",
+    "tarz": "duygulu"
+   },
+   {
+    "cekim": "c25",
+    "tarz": "sus"
+   },
+   {
+    "cekim": "c26",
+    "tarz": "neseli"
+   }
+  ]
+ },
+ "efektler": [
+  {"cekim": "c02", "sn": 0.5, "ad": "sihir"},
+  {"cekim": "c05", "sn": 0.05, "ad": "kitap", "duzey": -3},
+  {"cekim": "c07", "sn": 0.03, "ad": "tik", "duzey": -5},
+  {"cekim": "c07", "sn": 0.5, "ad": "tik", "duzey": -5},
+  {"cekim": "c07", "sn": 1.02, "ad": "tik", "duzey": -5},
+  {"cekim": "c08", "sn": 0.05, "ad": "sihir", "duzey": -4},
+  {"cekim": "c08", "sn": 0.3, "ad": "kalem", "duzey": -1, "sure": 1.1},
+  {"cekim": "c09", "sn": 0.45, "ad": "vuhu", "duzey": -3},
+  {"cekim": "c09", "sn": 0.95, "ad": "zil", "duzey": -2},
+  {"cekim": "c10", "sn": 0.38, "ad": "hata", "duzey": -1},
+  {"cekim": "c12", "sn": 0.03, "ad": "tik", "duzey": -5},
+  {"cekim": "c12", "sn": 0.49, "ad": "tik", "duzey": -5},
+  {"cekim": "c12", "sn": 0.99, "ad": "tik", "duzey": -5},
+  {"cekim": "c12", "sn": 0.05, "ad": "karanlik", "duzey": -3},
+  {"cekim": "c13", "sn": 0, "ad": "gum", "duzey": 1},
+  {"cekim": "c13", "sn": 0.75, "ad": "isir", "duzey": -1},
+  {"cekim": "c15", "sn": 0.4, "ad": "kopuk", "duzey": -5},
+  {"cekim": "c16", "sn": 0.0, "ad": "telefon", "duzey": -2, "sure": 0.9},
+  {"cekim": "c19", "sn": 0.03, "ad": "tik", "duzey": -5},
+  {"cekim": "c19", "sn": 0.49, "ad": "tik", "duzey": -5},
+  {"cekim": "c19", "sn": 0.99, "ad": "tik", "duzey": -5},
+  {"cekim": "c20", "sn": 0, "ad": "kitaplar"},
+  {"cekim": "c21", "sn": 0.1, "ad": "saat"},
+  {"cekim": "c22", "sn": 0, "ad": "adimlar", "duzey": -1},
+  {"cekim": "c25", "sn": 0.03, "ad": "tik", "duzey": -5},
+  {"cekim": "c25", "sn": 0.49, "ad": "tik", "duzey": -5},
+  {"cekim": "c25", "sn": 0.99, "ad": "tik", "duzey": -5},
+  {"cekim": "c26", "sn": 0.55, "ad": "sihir", "duzey": -1},
+  {"cekim": "c28", "sn": 0.35, "ad": "merak", "duzey": -2},
+  {"cekim": "c30", "sn": 0.6, "ad": "yudum"},
+  {"cekim": "c31", "sn": 0.84, "ad": "zil", "duzey": -2}
+ ]
+}

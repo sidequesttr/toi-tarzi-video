@@ -97,7 +97,21 @@ Aynı şekilde yaz. Her çekimden sonra `bak`, her beş çekimde bir `denetim`. 
 
 **Görmen gereken:** `python3 toi.py denetim AD` sonucunda `TEMİZ`. Çizilmemiş çekim kalırsa `taslak` hatası verir.
 
-## 8. Videoyu çıkar
+## 8. Efekt ve müzik
+
+```bash
+python3 toi.py ses AD --yeni
+```
+
+`isler/AD/ses-plani.json` dosyasını `referans/ses-tarifi.md` ile doldur, sonra karıştır:
+
+```bash
+python3 toi.py ses AD
+```
+
+**Görmen gereken:** `SES HAZIR`, altında `BAK` satırı yok. `isler/AD/cikti/ses-karisik.wav` dosyasını kullanıcıya dinlet. Kullanıcı efekt ve müzik istemiyorsa ya da verdiği seste zaten müzik varsa bu adımı atla: plan dosyası yoksa ses olduğu gibi kalır.
+
+## 9. Videoyu çıkar
 
 ```bash
 python3 toi.py video AD
@@ -107,13 +121,13 @@ Denetler, kareleri çizer, eski kare kalmış mı bakar, sesi ve altyazıyı ekl
 
 **Görmen gereken:** `BİTTİ` ve iki dosya: `isler/AD/cikti/AD.mp4` (altyazılı), `AD-temiz.mp4` (altyazısız). Toi videolarında ekran altyazısı yoktur: ona en yakın olan temiz dosyadır.
 
-## 9. Göz listesi
+## 10. Göz listesi
 
 ```bash
 python3 toi.py goz AD
 ```
 
-`isler/AD/cikti/goz/` içindeki her çekim resmini aç, `goz-formu.md` dosyasında her sorunun sonuna `EVET` ya da `HAYIR` yaz. Her `HAYIR` için ne yapılacağı `GOZ-LISTESI.md` içinde. Düzelt, 8. adımı yeniden çalıştır, formu yeniden çıkar.
+`isler/AD/cikti/goz/` içindeki her çekim resmini aç, `goz-formu.md` dosyasında her sorunun sonuna `EVET` ya da `HAYIR` yaz. Her `HAYIR` için ne yapılacağı `GOZ-LISTESI.md` içinde. Düzelt, 9. adımı yeniden çalıştır, formu yeniden çıkar.
 
 ```bash
 python3 toi.py goz AD --kontrol
@@ -121,7 +135,7 @@ python3 toi.py goz AD --kontrol
 
 **Görmen gereken:** `GÖZ LİSTESİ TAMAM`.
 
-## 10. Teslim
+## 11. Teslim
 
 Kullanıcıya videoyu ver ve şunları açıkça söyle: neye baktın, neye bakamadın (sesi dinleyemediysen altyazı zamanının tahmin olduğunu), göz listesinde neyi düzelttin. Kullanıcının beğenmediği bir şey olursa `notlar.md` dosyasına ve `referans/hata-defteri.md` içindeki tabloya bir satır ekle.
 
@@ -139,4 +153,5 @@ Kullanıcıya videoyu ver ve şunları açıkça söyle: neye baktın, neye baka
 | Kişi havada ya da mobilyanın içinde | `python3 toi.py izgara AD FON`: yerin X, Y sayılarını resmin üstüne yazar |
 | Kol lastik gibi, `kol uzun` hatası | Bilek noktası omuzdan en çok 208 birim uzakta olsun |
 | Denetim temiz ama kare çirkin | Normal: denetim güzelliği görmez. `GOZ-LISTESI.md` |
+| Müzik sözü bastırıyor | `ses-plani.json` içinde `muzik.duzey` -23 yap, `python3 toi.py kurgu AD` |
 | Kullanıcı eski hâlini istedi | Eski hâline döndür, bir daha sormadan değiştirme, `notlar.md` dosyasına yaz |

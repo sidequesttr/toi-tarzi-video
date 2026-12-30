@@ -72,7 +72,7 @@ Ses kullanıcıdan ya da kullanıcının seçtiği araçtan gelir. Ücretli bir 
 - Fransızcada dakikada 206-221 kelime. Türkçe için karşılığı yaklaşık dakikada 140-170 kelime, saniyede 5,5-6 hece (tahmin). 1 dakikalık film yaklaşık 150 kelime.
 - Duraklama 0,2-0,5 saniye, asla 1 saniyeden uzun değil. Konuşma sürenin %70'ini doldurur.
 - Tek anlatıcı bütün sesleri yapabilir; kişiler ton değiştirerek ayrılır.
-- Müzik konuşmanın belirgin altında kalsın. Efekt yalnız şaka vuruşuna ve gerçek temasa (düşme, kapı, tıklama) gelsin.
+- Müzik konuşmanın belirgin altında kalsın. Efekt yalnız şaka vuruşuna ve gerçek temasa (düşme, kapı, tıklama) gelsin. Nasıl eklenir: `ses-tarifi.md`.
 
 ## Yazdıktan sonra sor
 

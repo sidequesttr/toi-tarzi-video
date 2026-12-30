@@ -23,7 +23,8 @@ SIRAYLA İLERLE. "DUR" yazan yerde bana göster, onayımı almadan devam etme.
 5. Karakterler: Nasıl görünsünler diye sor, karakter sayfalarını çiz. DUR.
 6. İlk 3 sahne: Bir geniş, bir yüz, bir el ya da eşya sahnesi çiz. DUR.
 7. Kalan sahneler: Hepsini çiz, denetim TEMİZ diyene kadar düzelt.
-8. Video: Videoyu çıkar, göz listesini doldur, HAYIR çıkanları düzelt. Bitince mp4 dosyasının yerini söyle.
+8. Efekt ve müzik: referans/ses-tarifi.md dosyasına göre ses planını hazırla, karıştır, dinlemem için ses dosyasının yerini söyle. DUR.
+9. Video: Videoyu çıkar, göz listesini doldur, HAYIR çıkanları düzelt. Bitince mp4 dosyasının yerini söyle.
 
 KURALLAR
 - Çizdiğin her resmi aç ve gözünle bak. Bakmadığın şeye "oldu" deme.
@@ -54,7 +55,7 @@ Her adımda ne olduğunu anlamak ya da adım adım kendin ilerlemek istersen aş
 | Sesi hazırlarsın | Sese göre sahneleri böler |
 | Bakıp "olmuş" ya da "olmamış" dersin | Karakterleri ve sahneleri çizer, videoyu çıkarır |
 
-**Yol:** Kurulum → Fikir → Senaryo → Ses → Sahne listesi → Karakterler → İlk 3 sahne → Kalan sahneler → Video → Son kontrol
+**Yol:** Kurulum → Fikir → Senaryo → Ses → Sahne listesi → Karakterler → İlk 3 sahne → Kalan sahneler → Efekt ve müzik → Video → Son kontrol
 
 ---
 
@@ -263,7 +264,27 @@ BASLA.md dosyasını oku, "Yarım kalan iş" bölümünden başla. İş adı: be
 
 ---
 
-## 9. Videoyu çıkar
+## 9. Efekt ve müzik ekle
+
+Efektler (pop, vuhu, telefon, kapı...) ve müzik bu klasörün içinde üretilir. İndirmen ya da ücret ödemen gerekmez.
+
+**Yapay zekâya yapıştır:**
+
+```
+BASLA.md 8. adımı yap: benim-filmim için efekt ve müzik planını hazırla ve karıştır.
+Efektler yalnız ekranda görünen hareketlere ve şakalara gelsin, sözlerin üstünü örtmesin.
+Bitince ses dosyasının yerini söyle ve dur.
+```
+
+✅ **Görmen gereken:** `SES HAZIR` yazısı.
+
+`isler/benim-filmim/cikti/ses-karisik.wav` dosyasını kulaklıkla **dinle**. Yapay zekâ sesi ölçer ama duyamaz, bu iş sende. Beğenmediğini söyle: "Müzik biraz kısılsın, telefon sesi çıksın."
+
+Efekt ve müzik istemiyorsan bu adımı atla. Bütün hazır sesleri duymak için: `python3 toi.py efektler`
+
+---
+
+## 10. Videoyu çıkar
 
 ```bash
 python3 toi.py video benim-filmim
@@ -280,7 +301,7 @@ Her saniye için yaklaşık 1 dakika bekle. 40 saniyelik film aşağı yukarı 4
 
 ---
 
-## 10. Son kontrol ve yükleme
+## 11. Son kontrol ve yükleme
 
 Videoyu baştan sona iki kez izle: bir kez sesli, bir kez sessiz.
 
@@ -290,8 +311,6 @@ Olmayan bir yer varsa saniyesiyle söyle:
 İş adı benim-filmim. 12. saniyedeki sahnede fil çok küçük kalmış.
 Yalnız o sahneyi düzelt, önceki ve sonraki hâlini göster, sonra videoyu yeniden çıkar.
 ```
-
-Araç müzik ve ses efekti **eklemez**. İstersen CapCut gibi bir programda `-temiz.mp4` dosyasının üstüne ekle. Müziğin kullanım hakkına dikkat et.
 
 Başlık ve kapak için: [referans/kanal.md](referans/kanal.md)
 
