@@ -6,7 +6,7 @@ Ses ya da senaryodan **2D karakterli, 3D fonlu** animasyon videoları üreten a�
 
 1. Depoyu indir ve klasörün içine gir:
    ```bash
-   git clone https://github.com/unalkoseoglu/toi-tarzi-video.git
+   git clone https://github.com/sidequesttr/toi-tarzi-video.git
    cd toi-tarzi-video
    ```
 2. Kurulumu çalıştır (Python 3.9+, yönetici şifresi istemez, `.venv` kurar ve `firinci-gece` örneğinden deneme karesi çizer):
