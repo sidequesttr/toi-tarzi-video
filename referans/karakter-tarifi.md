@@ -19,12 +19,13 @@ USTA = Kisi("usta", yas="yasli", sac="kel", sac_renk="#D8D3E6", sapka="kasket", 
 | Alan | Değerler |
 |---|---|
 | `yas` | `yetiskin`, `cocuk`, `yasli` (kafa ve gövde oranı değişir) |
+| `yapi` | `daire`: ölçülen Toi oranı (tam daire kafa, kulak ve burun yok, 2,6 kafa boy). `klasik`: kulaklı, burunlu, 3,5 kafa boy. Yeni işte `daire` kullan, bir filmde ikisini karıştırma |
 | `sac` | `kel` (yanlarda saç kalır), `kisa`, `yandan`, `daginik`, `kivircik`, `kut`, `uzun`, `topuz`, `at` |
 | `sapka` | `kasket`, `bere`, `yazma`, `hasir` ya da yok |
 | `biyik`, `sakal`, `gozluk` | renk kodu ver ya da hiç yazma |
 | `kirpik`, `kupe` | `True` ya da hiç yazma |
 | `goz_renk` | renk kodu, koyu olsun |
-| `kiyafet` | `kazak`, `gomlek`, `hirka`, `elbise` |
+| `kiyafet` | `kazak`, `gomlek`, `hirka`, `elbise`, `kapusonlu` |
 | `renk`, `desen`, `desen_renk` | ana renk; `duz`, `cizgili`, `puanli`, `ekose`; desen rengi |
 | `ic_renk`, `onluk`, `alt`, `ayakkabi` | hırkanın içi, önlük, pantolon ya da etek, ayakkabı renkleri |
 
@@ -42,5 +43,9 @@ ELIF = Kisi("elif", yas="yetiskin", sac="uzun", sac_renk="#A8482F", kirpik=True,
 
 - Ten beyazdır, gölgesi hafif lavanta. Tene renk verme; tarzın kendisi bu.
 - Dış çizgi mordur, siyah değil.
+- Her yan kişinin tek güçlü kıyafet rengi vardır ve film boyunca değişmez.
+- Kahraman çoğu zaman yarı inik kapakla, sakin bakar. Kapağı açık (`ayik=1`) yalnız gerçek şaşkınlıkta.
+- `kel` + mavi `kapusonlu` + `daire` Toi'nin kendi kahramanıdır. Bu üçünü birlikte kullanma.
+- `daire` yapıda kol kısadır: bilek omuzdan en çok 141 birim uzakta olsun.
 - Bilinen bir çizgi film kişisine benziyorsa saçını, şapkasını ve rengini değiştir.
 - Hayvan, robot gibi insan olmayan karakter için kurucu yoktur: `referans/cizim-tarifi.md` ile kendi işlevini yaz. Örnek: `motor/yeni.py` içindeki `ayi`.

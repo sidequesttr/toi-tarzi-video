@@ -17,6 +17,14 @@ Ses ya da senaryodan **2D karakterli, 3D fonlu** animasyon videoları üreten a�
 
 > **Yeni 3D oda çizdirmek için:** `python3 kur.py --oda` (hazır odalarla çalışacaksan gerekmez; Blender 4/5 veya Python 3.13 + `bpy` kullanır).
 
+## Claude Code skill'i olarak kullanmak
+
+Klasörün kendisi bir skill'dir. Her projeden çağrılabilmesi için skill klasörüne bağla (depo klasörünün içinde çalıştır):
+
+```bash
+mkdir -p ~/.claude/skills && ln -s "$PWD" ~/.claude/skills/toi-tarzi-video
+```
+
 ## Klasör Yapısı
 
 - `BASLA.md` — Adım adım kullanım kılavuzu
@@ -25,8 +33,11 @@ Ses ya da senaryodan **2D karakterli, 3D fonlu** animasyon videoları üreten a�
 - `MESAJLAR.md` — Hazır yönlendirme mesajları
 - `kur.py` / `toi.py` — Kurulum ve ana komut aracı
 - `motor/` — 2D karakter çizimi, el pozları, kamera, denetim ve kurgu motoru (+ hazır fonlar)
-- `referans/` — Ölçü, oda, karakter ve çekim rehberleri
+- `referans/` — Ölçü, hikâye, kanal, oda, karakter ve çekim rehberleri
+- `referans/analiz/` — En çok izlenen beş videonun sahne sahne dökümü ve 3.462 çekimin ölçüsü
 - `setler/` / `sablon/` — Hazır şablonlar
+- `isler/uc-saniye/` — Baştan sona seslendirilmiş 41 saniyelik özgün film (31 çekim, üç karakter)
+- `isler/golge-once/` — Toi oranlı karakter ve özel planlarla 21 saniyelik örnek
 - `isler/firinci-gece/` — Özgün örnek proje (iki oda, iki karakter)
 
 ## Kullanım Notları

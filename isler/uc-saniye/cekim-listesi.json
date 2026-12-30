@@ -1,0 +1,284 @@
+{
+ "not": "Süreler sesteki duraklamalardan, cümle yerleri hece sayısından. Kelime kelime dinlenmedi; altyazıyı sesi dinleyen biri doğrulamalı.",
+ "cekimler": [
+  {
+   "ad": "c01",
+   "baslangic": 0.0,
+   "kare": 28,
+   "metin": "Ya söylediğin her yalan üç",
+   "plan": "genis",
+   "gorunen": "Kahraman mutfakta ayakta, boş elini öne uzatmış, \"elimde pasta var\" der gibi bakıyor",
+   "fon": "mutfak_genis2"
+  },
+  {
+   "ad": "c02",
+   "baslangic": 1.12,
+   "kare": 39,
+   "metin": "saniye sonra gerçek olsaydı?",
+   "plan": "el",
+   "gorunen": "Boş avucunda bir anda kocaman bir çilekli pasta beliriyor",
+   "fon": "mutfak_serce"
+  },
+  {
+   "ad": "c03",
+   "baslangic": 2.68,
+   "kare": 50,
+   "metin": "Deden sana hep \"en akıllı torunum\" der.",
+   "plan": "genis",
+   "gorunen": "Dede eliyle torununu gösterip övüyor, torun elleri belinde gururlu",
+   "fon": "genis"
+  },
+  {
+   "ad": "c04",
+   "baslangic": 4.68,
+   "kare": 22,
+   "metin": "Annen soruyor:",
+   "plan": "yuz",
+   "gorunen": "Anne tek kaşı havada, kahramana bakıp soruyor",
+   "fon": "mutfak_yuz2"
+  },
+  {
+   "ad": "c05",
+   "baslangic": 5.56,
+   "kare": 25,
+   "metin": "\"Ödevini bitirdin mi?\"",
+   "plan": "esya",
+   "gorunen": "Masada bomboş açık bir defter ve ucu açılmamış kalem",
+   "fon": "mutfak_masa"
+  },
+  {
+   "ad": "c06",
+   "baslangic": 6.56,
+   "kare": 24,
+   "metin": "\"Bitirdim\" diyorsun.",
+   "plan": "yuz",
+   "gorunen": "Kahraman hiç bozmadan gülümsüyor, gözü deftere kayıyor",
+   "fon": "mutfak_dede"
+  },
+  {
+   "ad": "c07",
+   "baslangic": 7.52,
+   "kare": 33,
+   "metin": "Bir, iki, üç.",
+   "plan": "yuz",
+   "gorunen": "Kahraman parmağıyla sayıyor, gözleri yukarıda",
+   "fon": "mutfak_dede"
+  },
+  {
+   "ad": "c08",
+   "baslangic": 8.84,
+   "kare": 44,
+   "metin": "Defter kendi kendine doluyor.",
+   "plan": "esya",
+   "gorunen": "Defterin iki sayfası kendi kendine yazıyla doluyor, kalem tek başına uçuyor",
+   "fon": "mutfak_masa"
+  },
+  {
+   "ad": "c09",
+   "baslangic": 10.6,
+   "kare": 42,
+   "metin": "Kural basit: yalan gerçek olur,",
+   "plan": "ozel",
+   "gorunen": "Şema: konuşma balonundaki elma, 3 sn yazan okla gerçek elmaya dönüşüyor",
+   "fon": "krono"
+  },
+  {
+   "ad": "c10",
+   "baslangic": 12.28,
+   "kare": 23,
+   "metin": "geri alınmaz.",
+   "plan": "ozel",
+   "gorunen": "Şema: gerçek elmadan balona dönmek isteyen ok kırmızı çarpıyla kesiliyor",
+   "fon": "krono"
+  },
+  {
+   "ad": "c11",
+   "baslangic": 13.2,
+   "kare": 51,
+   "metin": "Ertesi sabah \"mutfakta fil var\" diyorsun.",
+   "plan": "yuz",
+   "gorunen": "Kahraman pijama yerine aynı kapüşonluyla, uykulu gözle konuşuyor",
+   "fon": "mutfak_yuz2"
+  },
+  {
+   "ad": "c12",
+   "baslangic": 15.24,
+   "kare": 32,
+   "metin": "Bir, iki, üç.",
+   "plan": "yuz",
+   "gorunen": "Kahramanın yüzü sakin, arkasında kocaman bir gölge yükseliyor",
+   "fon": "mutfak_ucus"
+  },
+  {
+   "ad": "c13",
+   "baslangic": 16.52,
+   "kare": 32,
+   "metin": "Fil bütün meyveleri yiyor.",
+   "plan": "genis",
+   "gorunen": "Masanın arkasında kocaman bir fil hortumuyla meyveleri ağzına atıyor, kahraman yandan bakıyor",
+   "fon": "mutfak_genis2"
+  },
+  {
+   "ad": "c14",
+   "baslangic": 17.8,
+   "kare": 25,
+   "metin": "Annen hiç şaşırmıyor:",
+   "plan": "yuz",
+   "gorunen": "Anne yarı inik kapakla file bakıyor, yüzü kıpırdamıyor",
+   "fon": "mutfak_anne"
+  },
+  {
+   "ad": "c15",
+   "baslangic": 18.8,
+   "kare": 28,
+   "metin": "\"Bulaşıkları o yıkasın.\"",
+   "plan": "genis",
+   "gorunen": "Filin kafası köpüklü, hortumunda köpüklü tabak sallıyor, anne gösteriyor",
+   "fon": "mutfak_genis2"
+  },
+  {
+   "ad": "c16",
+   "baslangic": 19.92,
+   "kare": 24,
+   "metin": "Akşam deden arıyor.",
+   "plan": "ozel",
+   "gorunen": "Telefon ekranında DEDE yazıyor, titriyor",
+   "fon": "mutfak_masa"
+  },
+  {
+   "ad": "c17",
+   "baslangic": 20.88,
+   "kare": 31,
+   "metin": "\"Bugün gelecek misin?\"",
+   "plan": "yuz",
+   "gorunen": "Dede kulağında telefon, umutla gülümsüyor",
+   "fon": "dede"
+  },
+  {
+   "ad": "c18",
+   "baslangic": 22.12,
+   "kare": 37,
+   "metin": "\"Çok işim var dede\" diyorsun.",
+   "plan": "yuz",
+   "gorunen": "Kahraman telefonda, gözünü kaçırıyor",
+   "fon": "mutfak_dede"
+  },
+  {
+   "ad": "c19",
+   "baslangic": 23.6,
+   "kare": 32,
+   "metin": "Bir, iki, üç.",
+   "plan": "yuz",
+   "gorunen": "Kahraman donuyor, üstüne kare kare gölge düşüyor",
+   "fon": "mutfak_dede"
+  },
+  {
+   "ad": "c20",
+   "baslangic": 24.88,
+   "kare": 40,
+   "metin": "Artık gerçekten çok işin var.",
+   "plan": "genis",
+   "gorunen": "Kahramanın iki yanına tavana kadar kitap yağıyor, yalnız başı görünüyor",
+   "fon": "mutfak_genis2"
+  },
+  {
+   "ad": "c21",
+   "baslangic": 26.48,
+   "kare": 44,
+   "metin": "Tam üç gün başını kaldıramıyorsun.",
+   "plan": "esya",
+   "gorunen": "Çalar saatin kolları hızla dönüyor, arkada kitaplar artıyor",
+   "fon": "mutfak_masa"
+  },
+  {
+   "ad": "c22",
+   "baslangic": 28.24,
+   "kare": 36,
+   "metin": "Dördüncü gün dedene koşuyorsun.",
+   "plan": "genis",
+   "gorunen": "Kahraman salona koşarak giriyor, dede koltukta oturuyor",
+   "fon": "genis"
+  },
+  {
+   "ad": "c23",
+   "baslangic": 29.68,
+   "kare": 24,
+   "metin": "\"Bana kızdın mı?\"",
+   "plan": "yuz",
+   "gorunen": "Kahraman nefes nefese, kaşları üzgün",
+   "fon": "dede"
+  },
+  {
+   "ad": "c24",
+   "baslangic": 30.64,
+   "kare": 32,
+   "metin": "\"Hiç kızmadım\" diyor deden.",
+   "plan": "yuz",
+   "gorunen": "Dede düz yüzle bakıyor, gözünü kaçırıyor",
+   "fon": "ucus"
+  },
+  {
+   "ad": "c25",
+   "baslangic": 31.92,
+   "kare": 32,
+   "metin": "Bir, iki, üç.",
+   "plan": "yuz",
+   "gorunen": "Kahraman bir gariplik sezip gözünü kısıyor",
+   "fon": "dede"
+  },
+  {
+   "ad": "c26",
+   "baslangic": 33.2,
+   "kare": 34,
+   "metin": "Dedenin yüzü birden gülüyor.",
+   "plan": "yuz",
+   "gorunen": "Dedenin düz yüzü bir anda kocaman gülümsemeye dönüyor",
+   "fon": "ucus"
+  },
+  {
+   "ad": "c27",
+   "baslangic": 34.56,
+   "kare": 25,
+   "metin": "\"Dede, sen de mi?\"",
+   "plan": "yuz",
+   "gorunen": "Kahramanın gözleri büyüyor, ağzı açık, dedeye bakıyor",
+   "fon": "dede"
+  },
+  {
+   "ad": "c28",
+   "baslangic": 35.56,
+   "kare": 40,
+   "metin": "\"Sana kimden geçti sanıyorsun?\"",
+   "plan": "yuz",
+   "gorunen": "Dede ukala bir gülümsemeyle tek kaşını kaldırıyor",
+   "fon": "ucus"
+  },
+  {
+   "ad": "c29",
+   "baslangic": 37.16,
+   "kare": 41,
+   "metin": "\"Peki en akıllı torunun olduğum?\"",
+   "plan": "yuz",
+   "gorunen": "Kahraman umutla dedeye bakıyor, tek kaşı havada",
+   "fon": "dede"
+  },
+  {
+   "ad": "c30",
+   "baslangic": 38.8,
+   "kare": 36,
+   "metin": "Deden çayından bir yudum alıyor.",
+   "plan": "el",
+   "gorunen": "Dedenin eli buharı tüten çay kupasını kaldırıyor",
+   "fon": "dede"
+  },
+  {
+   "ad": "c31",
+   "baslangic": 40.24,
+   "kare": 34,
+   "metin": "\"İlk söylediğimde yalandı.\"",
+   "plan": "yuz",
+   "gorunen": "Dede tek gözünü kırpıyor, bıyığının altından gülüyor",
+   "fon": "ucus"
+  }
+ ]
+}

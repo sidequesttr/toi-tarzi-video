@@ -86,7 +86,7 @@ def sessiz_plan(k):
 PLAN = ["genis", "yuz", "el", "yuz", "esya", "genis", "yuz", "el"]
 IPUCU = [("el", r"\b(el|elin\w*|eller\w*|parma\w*|avu[cç]\w*|tut(uy|ar|tu|muş|unca)\w*|sık(ıy|ar)\w*|bırak\w*|bas(ıy|ar|tı)\w*|uzat\w*|kavr\w*|çevir\w*|sar(ıy|ar)\w*)\b"), ("yuz", r"\b(bak(ıy|ar|tı|ış)\w*|gör\w*|göz\w*|gül\w*|şaş\w*|ağl\w*|düşün\w*|anl(ıy|ar)\w*|sus\w*|korku\w*)\b"), ("esya", r"\b(saat\w*|telefon\w*|çay\w*|kutu\w*|anahtar\w*|mektup\w*|defter\w*|kap[ıi]\w*|fotoğraf\w*)\b")]
 def cekimler(R, P, toplam):
-    """Çekim: cümle başından 2-3 kare önce keser, 0,8-4,5 sn arasında kalır, toplamı sesin karesine eşittir."""
+    """Çekim: cümle başından 2-3 kare önce keser, 0,8-2,7 sn arasında kalır (Toi: ortanca 1,44, %90 2,72), toplamı sesin karesine eşittir."""
     N = round(toplam * FPS); B = [0] + [max(1, round(a * FPS) - 2) for a, _ in R[1:]] + [N]; L = [dict(bas=b, kare=s - b, metin=m) for b, s, m in zip(B, B[1:], P)]; i = 0
     while i < len(L):
         if L[i]["kare"] < 20 and len(L) > 1:
@@ -94,7 +94,7 @@ def cekimler(R, P, toplam):
         else: i += 1
     C = []
     for q in L:
-        m = 1 if q["kare"] <= 84 else math.ceil(q["kare"] / 70); s = q["kare"] // m
+        m = 1 if q["kare"] <= 68 else math.ceil(q["kare"] / 50); s = q["kare"] // m
         for u in range(m): C.append(dict(bas=q["bas"] + u * s, kare=s if u < m - 1 else q["kare"] - s * (m - 1), metin=q["metin"] if not u else "(aynı cümle sürüyor)"))
     for i, q in enumerate(C):
         plan = next((p for p, r in IPUCU if re.search(r, q["metin"].lower())), None) if q["metin"][:1] != "(" else None; once = C[i - 1]["plan"] if i else ""

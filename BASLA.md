@@ -7,6 +7,7 @@ Bu klasör ses ya da senaryodan Toi tarzı video çıkarır: çizilmiş 3D odala
 - Komutları bu dosyanın durduğu klasörde çalıştır. `AD` yerine işinin adını yaz (küçük İngilizce harf, rakam, tire).
 - Adımları sırayla yap. Her adımın sonunda **Görmen gereken** var. Onu görmeden sonraki adıma geçme.
 - Bir komut `HATA:` yazarsa cümlenin sonunda ne yapılacağı yazar. Onu yap, aynı komutu yeniden çalıştır. Yetmezse bu dosyanın sonundaki tabloya bak.
+- Hikâye, ritim ve plan kararında önce `referans/olculer.md` ile `referans/hikaye.md` dosyasına bak.
 - `motor/` klasörünü değiştirme. Kendi işin `isler/AD/` içinde durur.
 - Bir oturumda bitmeyebilir. Yeni oturumda **Yarım kalan iş** bölümünden başla.
 
@@ -45,7 +46,7 @@ python3 toi.py yeni AD --ses SES.wav --senaryo SENARYO.txt
 `isler/AD/cekim-listesi.json` dosyasını aç. Her çekimde üç alanı sen doldurursun:
 
 - `gorunen`: karede ne var, tek cümle. Kim, ne yapıyor, ne tutuyor. Örnek: "Usta ekmeği iki eliyle kapının önüne koyuyor."
-- `plan`: `genis` (oda ve ayakta/oturan kişiler), `yuz` (yüz, bel üstü), `el` (el ve tuttuğu eşya), `esya` (yalnız nesne). Betik öneri koyar, cümleye uymuyorsa değiştir. Yan yana iki çekim aynı planda olmasın.
+- `plan`: `genis` (oda ve ayakta/oturan kişiler), `yuz` (yüz, bel üstü), `el` (el ve tuttuğu eşya), `esya` (yalnız nesne), `ozel` (şema, telefon ekranı, bölünmüş kare). Betik öneri koyar, cümleye uymuyorsa değiştir. Dakikada yaklaşık 18 yüz/bel üstü, 10 geniş, 6 el ve nesne, 1 özel hedefle. Aynı plan arka arkaya gelebilir ama kişi, eylem ya da yön değişsin.
 - `fon`: arka plan resminin adı. `referans/fonlar.jpg` dosyasını aç, seç. `python3 toi.py fonlar` her birinin hangi plana uyduğunu yazar. Hikâyenin yeri hazır fonlarda yoksa yeni oda gerekir: 5. adım.
 
 `kare` alanını değiştirebilirsin (25 kare = 1 saniye), ama bir çekime eklediğini komşusundan çıkar: toplam değişmesin.
@@ -58,7 +59,7 @@ python3 toi.py liste AD
 
 ## 4. Karakterleri kur
 
-`isler/AD/sahne.py` dosyasının başındaki `Kisi(...)` satırlarını kendi karakterlerine çevir. Her kişi bir satır. Seçenekler ve hazır örnekler: `referans/karakter-tarifi.md`.
+`isler/AD/sahne.py` dosyasının başındaki `Kisi(...)` satırlarını kendi karakterlerine çevir. Her kişi bir satır; Toi oranı için `yapi="daire"`. Seçenekler ve hazır örnekler: `referans/karakter-tarifi.md`.
 
 ```bash
 python3 toi.py kisi AD
@@ -104,7 +105,7 @@ python3 toi.py video AD
 
 Denetler, kareleri çizer, eski kare kalmış mı bakar, sesi ve altyazıyı ekler. Yaklaşık 8 dakikada bir durup `DEVAM GEREKİYOR` yazar: aynı komutu yeniden çalıştır, kaldığı yerden sürer. Bir saniyelik video dört çekirdekte yaklaşık bir dakika ister.
 
-**Görmen gereken:** `BİTTİ` ve iki dosya: `isler/AD/cikti/AD.mp4` (altyazılı), `AD-temiz.mp4` (altyazısız).
+**Görmen gereken:** `BİTTİ` ve iki dosya: `isler/AD/cikti/AD.mp4` (altyazılı), `AD-temiz.mp4` (altyazısız). Toi videolarında ekran altyazısı yoktur: ona en yakın olan temiz dosyadır.
 
 ## 9. Göz listesi
 

@@ -61,7 +61,7 @@ Hazır eşyalar: kupa, mektup, kitap, paket, anahtar, fener, saat, top, ekmek, c
 
 ## Fon ayarı
 
-Net bir geniş fonu yüz ya da el çekiminde kullanabilirsin; kod onu flulaştırır. Hangi parçası görünsün: `kes=(büyütme, x, y)`, örnek `kes=(2.0, -300, 80)`. Kamera hareketi: `z=(1.0, 1.08)` yavaş yakınlaşma, `z=(1.0, 1.0)` sabit, `x=-30` kayma. Üç çekimden biri sabit dursun.
+Net bir geniş fonu yüz ya da el çekiminde kullanabilirsin; kod onu flulaştırır. Hangi parçası görünsün: `kes=(büyütme, x, y)`, örnek `kes=(2.0, -300, 80)`. Kamera hareketi: `z=(1.0, 1.08)` yavaş yakınlaşma, `z=(1.0, 1.0)` sabit, `x=-30` kayma. Toi'de çekimlerin %57'si sabittir; yakınlaşma çekim boyunca %4-13. Filmin başında tutumu seç: şaka ve hızda çoğu sabit, konuşma ve duyguda çoğu `z=(1.0, 1.07)`.
 
 ## Bir olayı çekimlere bölmek
 
@@ -75,4 +75,35 @@ Net bir geniş fonu yüz ya da el çekiminde kullanabilirsin; kod onu flulaştı
 
 - Atma ya da düşme üç çekimdir: elden çıkış, havada, varış. Uçan nesne, elin bıraktığı yer, boy ve açıyla başlar.
 - Kişi bir şeyi görüyorsa önce bakan yüz, sonra baktığı şey.
+- Aynı ölçekte arka arkaya kesmek serbest (geçişlerin %41'i öyle), ama kişi, eylem ya da yön değişsin. En sık dizi: bel üstü, öteki kişinin bel üstü, geniş.
 - Kesmeler düz. Erime, kayma, yıldız geçişi yok.
+
+## Özel planlar
+
+Çalışan hâlleri `isler/golge-once/sahne.py` içinde. Dakikada bir ya da iki tane yeter. Çekim listesinde `plan` alanına `ozel` yaz.
+
+```python
+def s_c06(t, T):   # şema: bir kuralı, kesiti ya da planı anlatır
+    return sema(t, T, lambda c, t, T: (figur(c, 520, 560, 1.7, True), ok(c, (740, 620), (1190, 620), ara(t, .6, 1.2)), harf(c, "5 sn", 960, 520, 110, MUR)))
+def s_c08(t, T):   # zaman kartı: bitmiş karenin üstüne
+    return zaman(genis(t, T, "genis", ciz), "Üç gün sonra", t)
+def s_c09(t, T):   # bölünmüş ekran: aynı anda üç yer; sayı karenin yatay kayması
+    return bolunmus([(kare1, -620), (kare2, 0), (kare3, 620)])
+def s_c11(t, T):   # düşünce bulutu, yüz planının üstünde
+    return yuz(t, T, ALI, "dede", x=.36, y=.6, o=2.5, bak=(.6, -.4), ek=lambda c: dusunce(c, 1400, 330, 620, 420, (960, 560), lambda c: harf(c, "?", 0, 0, 260, "#E8505B"), t - .3))
+def s_c12(t, T):   # telefon ekranı; ic(c, en, boy, t) ekranın içi, orijin sol üst
+    return ekran_plani(t, T, "mutfak_masa", ic)
+```
+
+| Araç | Ne zaman |
+|---|---|
+| `sema` | gücün kuralı, gizli düzenek, kestirme yol. Yazı en çok üç kelime |
+| `balon(c, x, y, ["özgün", "çeviri"], uc)` | başka dilde ya da uzaktan gelen söz. `uc` konuşanın ağzı |
+| `zaman(kare, "...", t)` | zaman ya da yer değişince bir kez |
+| `dusunce` | hayal, korku, plan |
+| `bolunmus` | hızlı tekrar, telefon konuşması, önce ve sonra |
+| `ekran_plani`, `sayac(t, 1200, 1300000, .2, 1.4)` | yayılan video, mesaj, artan izlenme |
+| `bokeh("bahce", ust=, alt=, lekeler=)` | el planı için uydurma flu yer, fon adı yerine yazılır |
+| `duz("sari", "#F4C95D")` | şaka vuruşunda tek renk fon |
+| `ani(kare)`, `ani(kare, "soluk")` | güzel anı sepya, acı anı gri-mavi. Biter bitmez düz kesmeyle renge dön |
+| `gece(kare)`, `iris(kare, t, t0)` | gece; bölüm sonunda daire kapanışı, film başına bir |

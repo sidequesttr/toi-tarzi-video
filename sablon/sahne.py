@@ -5,8 +5,8 @@ from planlar import *
 from taslak import listeden
 
 # 1) KARAKTERLER: her kişi bir satır (referans/karakter-tarifi.md). Bak: python3 toi.py kisi {AD}
-DEDE = Kisi("dede", yas="yasli", sac="kisa", sac_renk="#D8D3E6", biyik="#E6E1F0", kiyafet="gomlek", renk="#4F7FB8")
-COCUK = Kisi("cocuk", yas="cocuk", sac="daginik", sac_renk="#3E2A4E", kiyafet="kazak", renk="#F2B63C", desen="cizgili")
+DEDE = Kisi("dede", yas="yasli", sac="kisa", sac_renk="#D8D3E6", biyik="#E6E1F0", kiyafet="gomlek", renk="#4F7FB8", yapi="daire")
+COCUK = Kisi("cocuk", yas="cocuk", sac="daginik", sac_renk="#3E2A4E", kiyafet="kapusonlu", renk="#F2B63C", yapi="daire")
 
 OTURAN = set()   # oturan kişi olan çekimlerin adları, örnek: {"c04"}
 COKLU = set()    # aynı karede bilerek iki tane olan eşya, örnek: {"ekmek"}

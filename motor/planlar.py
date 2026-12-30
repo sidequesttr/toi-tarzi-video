@@ -1,5 +1,6 @@
 """Hazır çekim planları. sahne.py'deki her çekim bunlardan birini çağırır, ayrıntıyı değiştirir. Hepsi (t, T) alır, bitmiş kareyi döndürür.
-genis: odada ayakta duran, yürüyen, oturan kişiler   yuz: yüz ve bel üstü   el_plani: el ve tuttuğu eşya   esya: yalnız nesne   ustten/alttan bakış: fon seçimiyle"""
+genis: odada ayakta duran, yürüyen, oturan kişiler   yuz: yüz ve bel üstü   el_plani: el ve tuttuğu eşya   esya: yalnız nesne   ustten/alttan bakış: fon seçimiyle
+Şema, balon, zaman kartı, bölünmüş ekran, telefon ekranı, anı rengi: ekplan.py"""
 from ortak import *
 from el3 import *
 from yeni import *
@@ -61,3 +62,4 @@ def on_bitki(f, taraf=1, renk="#4E9A62"):
     for i, (dx, dy, a) in enumerate(((0, -420, 0), (-150, -330, -28), (-250, -190, -52), (110, -340, 26), (-60, -240, -14))): f.sekil(don_yap(x + taraf * 0, H + 40, dx * taraf, dy), renk if i % 2 else _k.koyu(renk, .2), golge=(-10, -10, _k.koyu(renk, .5), .7, .8), ink=0)
 def don_yap(x, y, dx, dy): n = np.array([-dy, dx]) / math.hypot(dx, dy) * 62; return blob([(x, y), (x + dx * .45 + n[0], y + dy * .45 + n[1]), (x + dx, y + dy), (x + dx * .45 - n[0], y + dy * .45 - n[1])])
 def git(t, a, b, t0, t1): u = yum(ara(t, t0, t1)); return a + (b - a) * u  # a'dan b'ye, t0-t1 arasında yumuşak geçiş
+from ekplan import *

@@ -1,0 +1,122 @@
+{
+ "not": "Ses yok: süreler hece sayısından tahmin. Gerçek ses gelince `python3 toi.py plan ADI --ses SES.wav` ile yeniden kur.",
+ "cekimler": [
+  {
+   "ad": "c01",
+   "baslangic": 0.0,
+   "kare": 43,
+   "metin": "Ya gölgen senden beş saniye",
+   "plan": "genis",
+   "gorunen": "Ali salonda duruyor, duvardaki gölgesi başka tarafa eğilmiş.",
+   "fon": "genis"
+  },
+  {
+   "ad": "c02",
+   "baslangic": 1.72,
+   "kare": 46,
+   "metin": "önce hareket etseydi?",
+   "plan": "yuz",
+   "gorunen": "Ali'nin gözü yandaki gölgeye kayar, kaşı kalkar.",
+   "fon": "dede"
+  },
+  {
+   "ad": "c03",
+   "baslangic": 3.56,
+   "kare": 67,
+   "metin": "Sen dururken o çoktan eğilmiş olurdu.",
+   "plan": "genis",
+   "gorunen": "Gölge yere çömelmiş, Ali hâlâ dimdik.",
+   "fon": "genis"
+  },
+  {
+   "ad": "c04",
+   "baslangic": 6.24,
+   "kare": 36,
+   "metin": "Beş saniye sonra raftan bir saksı düşerdi.",
+   "plan": "esya",
+   "gorunen": "Raftaki saksı kenardan yuvarlanır.",
+   "fon": "ucus"
+  },
+  {
+   "ad": "c05",
+   "baslangic": 7.68,
+   "kare": 37,
+   "metin": "(aynı cümle sürüyor)",
+   "plan": "yuz",
+   "gorunen": "Saksı Ali'nin başının üstünden geçer, ağzı açık kalır.",
+   "fon": "dede"
+  },
+  {
+   "ad": "c06",
+   "baslangic": 9.16,
+   "kare": 20,
+   "metin": "Kural basit:",
+   "plan": "ozel",
+   "gorunen": "Kart: iki saat, gölge önde.",
+   "fon": "foto"
+  },
+  {
+   "ad": "c07",
+   "baslangic": 9.96,
+   "kare": 54,
+   "metin": "gölge eğilirse sen de eğil.",
+   "plan": "ozel",
+   "gorunen": "Kart: gölge eğilir, ok, sonra Ali eğilir.",
+   "fon": "foto"
+  },
+  {
+   "ad": "c08",
+   "baslangic": 12.12,
+   "kare": 36,
+   "metin": "Üç gün sonra seni kimse yakalayamıyor.",
+   "plan": "genis",
+   "gorunen": "Zaman kartı. Ali kendisine gelen toptan gövdesini çekerek kurtulur.",
+   "fon": "genis"
+  },
+  {
+   "ad": "c09",
+   "baslangic": 13.56,
+   "kare": 37,
+   "metin": "(aynı cümle sürüyor)",
+   "plan": "ozel",
+   "gorunen": "Üç dilim: üç ayrı kaçış.",
+   "fon": "genis"
+  },
+  {
+   "ad": "c10",
+   "baslangic": 15.04,
+   "kare": 36,
+   "metin": "Ama bu sabah gölgen birine el salladı.",
+   "plan": "genis",
+   "gorunen": "Gölge elini kaldırmış, Ali'nin elleri aşağıda.",
+   "fon": "genis"
+  },
+  {
+   "ad": "c11",
+   "baslangic": 16.48,
+   "kare": 36,
+   "metin": "(aynı cümle sürüyor)",
+   "plan": "yuz",
+   "gorunen": "Ali'nin düşünce bulutunda soru işareti.",
+   "fon": "mutfak_dede"
+  },
+  {
+   "ad": "c12",
+   "baslangic": 17.92,
+   "kare": 37,
+   "metin": "Ve beş saniye sonra kapı çaldı.",
+   "plan": "ozel",
+   "gorunen": "Kapı kamerasının telefondaki görüntüsü: bir siluet.",
+   "fon": "mutfak_masa"
+  },
+  {
+   "ad": "c13",
+   "baslangic": 19.4,
+   "kare": 37,
+   "metin": "(aynı cümle sürüyor)",
+   "plan": "genis",
+   "gorunen": "Nine içeri girmiş, el sallıyor; balon açılır.",
+   "fon": "mutfak_genis2"
+  }
+ ]
+}

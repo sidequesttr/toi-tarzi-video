@@ -1,0 +1,1 @@
+ses.wav sessiz bir taslak. Gerçek ses gelince: python3 toi.py plan ADI --ses SES.wav

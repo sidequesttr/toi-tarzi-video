@@ -55,9 +55,10 @@ def liste(IS):
         if not q["gorunen"]: E.append(f"{q['ad']}: 'gorunen' boş, karede ne olduğunu tek cümleyle yaz")
         if not q["fon"]: E.append(f"{q['ad']}: 'fon' boş ({KOMUT} fonlar)")
         elif q["fon"] not in F: E.append(f"{q['ad']}: '{q['fon']}' adlı fon yok; hazır olanı seç ya da odayı çiz ({KOMUT} oda ...)")
-        if q["plan"] not in ("genis", "yuz", "el", "esya"): E.append(f"{q['ad']}: plan '{q['plan']}' olamaz; genis, yuz, el ya da esya")
-        if not 20 <= q["kare"] <= 112: E.append(f"{q['ad']}: {q['kare']} kare; 20 ile 112 arası olmalı")
-        if i and q["plan"] == L[i - 1]["plan"]: E.append(f"{q['ad']}: bir öncekiyle aynı plan ({q['plan']}); ölçek değişsin")
+        if q["plan"] not in ("genis", "yuz", "el", "esya", "ozel"): E.append(f"{q['ad']}: plan '{q['plan']}' olamaz; genis, yuz, el, esya ya da ozel (şema, ekran, bölünmüş kare)")
+        if not 12 <= q["kare"] <= 112: E.append(f"{q['ad']}: {q['kare']} kare; 12 ile 112 arası olmalı")
+        if i > 2 and q["plan"] != "yuz" and all(q["plan"] == L[i - j]["plan"] for j in (1, 2, 3)): E.append(f"{q['ad']}: dört çekimdir aynı plan ({q['plan']}); ölçek değişsin")
+        if i and q["gorunen"] and q["gorunen"] == L[i - 1]["gorunen"]: E.append(f"{q['ad']}: bir öncekiyle aynı görüntü; kişi, eylem ya da açı değişsin")
     print("\n" + ("\n".join("EKSİK  " + e for e in E) + f"\n{len(E)} eksik" if E else "LİSTE TAMAM")); return int(bool(E))
 def video(IS, a):
     ad = os.path.basename(IS); t = "--taslak" in a; z = [q for q in a if q != "--taslak"]

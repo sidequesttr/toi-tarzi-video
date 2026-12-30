@@ -113,16 +113,17 @@ from cizer import not_
 def dede_koltukta(c, K, X, Y, oz=.54, t=0., cap=1, nefes=0., en=.43, kisi=None, **kf):
     """GERÇEKTEN oturan dede: kalça oturağın üstünde, diz oturağın ön kenarında, taban yerde. Bütün eklemler 3D kameradan izdüşer, elle ayar yok.
     X,Y: kalçanın yeri, oz: oturak yüksekliği (m), en: kalçadan oturak ön kenarına, cap: bacak bacak üstünde. Kafa merkezini ve ölçeği döndürür."""
-    x, y, s = K(X, Y, oz + .67); q = .235 * s / 100; y += nefes
+    D = getattr(kisi, "yapi", "") == "daire"; x, y, s = K(X, Y, oz + (.74 if D else .67)); q = (.285 if D else .235) * s / 100; y += nefes; I = .72 if D else 1.
     def e(dx, dy, z): u = K(X + dx, Y + dy, z); return ((u[0] - x) / q, (u[1] - y) / q - 112, u[2] / s)
     c.it(x, y, q); c.it(0, 112); kx, ky, _ = e(0, .02, oz + .05)
     c.dolgu(elips(16, ky - 90, 190, 210), ("r", 16, ky - 90, 200, "#5A2A1888", "#5A2A1800"), .8); c.dolgu(elips(6, ky + 14, 170, 46), ("r", 6, ky + 14, 170, "#4A2018CC", "#4A201800"), .9)
     P, P2 = ("#54466E", "#382C50") if kisi is None else (kisi.alt, kisi.rg if kisi.alt == kisi.renk else __import__("kisi").koyu(kisi.alt)); PA = "#5A3425" if kisi is None else kisi.ayakkabi
     def alt(d, f, r, yon):  # dizden aşağı + ayakkabı
+        r *= I
         o_ = np.array([(d[0] + f[0]) / 2 + 3 * yon, (d[1] + f[1]) / 2]); v = np.array(f[:2]) - d[:2]; b = math.degrees(math.atan2(v[1], v[0])) - 90
         c.it(f[0], f[1], 1, b * .9); c.sekil(blob([(-26, -14), (22, -16), (40 + 14 * yon, 2), (44 + 22 * yon, 18), (36 + 14 * yon, 28), (-32 + 10 * yon, 28), (-38 + 18 * yon, 12)]), PA, golge=(0, -7, "#2F1A2A", .55, .8)); c.cik()
         c.sekil(uzuv([d[:2], tuple(o_), tuple(np.array(f[:2]) - v / np.linalg.norm(v) * 14)], [r, r * .84, r * .72], uc=(True, False)), P, golge=(-6, -4, P2, .8, .8), ic=lambda: c.cizgi([(o_[0] - r * .7, o_[1] + 6), (o_[0], o_[1] + 12), (o_[0] + r * .5, o_[1] + 4)], 3, P2, .7, incel=.4))
-    def ust(h, d, r0, r1): c.sekil(uzuv([h[:2], ((h[0] + d[0]) / 2, min(h[1], d[1]) * .5 + (h[1] + d[1]) / 4 - 4), d[:2]], [r0, (r0 + r1) / 2 + 2, r1]), P, golge=(-7, -9, P2, .85, .8), ic=lambda: [c.cizgi([(d[0] - 26, d[1] - 20 + i * 13), (d[0], d[1] - 27 + i * 13), (d[0] + 24, d[1] - 19 + i * 13)], 3, "#7A6A98", .6 - .2 * i, incel=.4) for i in (0, 1)])
+    def ust(h, d, r0, r1): r0, r1 = r0 * I, r1 * I; c.sekil(uzuv([h[:2], ((h[0] + d[0]) / 2, min(h[1], d[1]) * .5 + (h[1] + d[1]) / 4 - 4), d[:2]], [r0, (r0 + r1) / 2 + 2, r1]), P, golge=(-7, -9, P2, .85, .8), ic=lambda: [c.cizgi([(d[0] - 26, d[1] - 20 + i * 13), (d[0], d[1] - 27 + i * 13), (d[0] + 24, d[1] - 19 + i * 13)], 3, "#7A6A98", .6 - .2 * i, incel=.4) for i in (0, 1)])
     dede_govde(c, ky - 6) if kisi is None else kisi.govde(c, ky - 6)
     if cap:
         sal = .035 * math.sin(t * 5.2); alt(e(.19, -en, oz + .06), e(.20, -en - .02, .08), 39, 1); ust(e(.11, 0, oz + .07), e(.19, -en, oz + .06), 44, 43)

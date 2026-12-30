@@ -86,7 +86,7 @@ def main():
         try: src = inspect.getsource(f)
         except (OSError, TypeError): src = ""
         onde += "f.dizi()" in src or "on_flu(" in src or bool(re.search(r"\bon=(?!None)", src))
-        if not .8 <= n / FPS <= 4.5: hata(ad, "süre", f"{n / FPS:.2f} sn; 0,8 ile 4,5 arası olmalı")
+        if not .48 <= n / FPS <= 4.5: hata(ad, "süre", f"{n / FPS:.2f} sn; 0,48 ile 4,5 arası olmalı")
     if len(set(ADLAR)) < len(ADLAR): hata("bütün film", "çift ad", "iki çekimin adı aynı; her çekime ayrı ad ver")
     if not sec:
         top = sum(eller.values()); N = len(C.CEKIM); print("El pozları:", dict(eller.most_common())); print(f"Önde flu nesne: {onde}/{N} çekim"); gerek = 5 if N >= 12 else 3 if N >= 5 else 1  # kısa filmde beklenti de küçülür

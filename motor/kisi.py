@@ -5,7 +5,8 @@
 Kafa, gövde, kol, el, ayakta duruş, yürüyüş ve oturuş aynı çizgi dilinde hazır gelir; aynı tarif her çekimde aynı kişiyi verir.
 yas: cocuk | yetiskin | yasli        sac: kel | kisa | yandan | daginik | kivircik | kut | uzun | topuz | at
 sapka: None | kasket | bere | yazma | hasir      gozluk, biyik, sakal: None ya da renk      kirpik, kupe: True/False
-kiyafet: kazak | gomlek | hirka | elbise         desen: duz | cizgili | puanli | ekose       onluk: None ya da renk
+kiyafet: kazak | gomlek | hirka | elbise | kapusonlu   desen: duz | cizgili | puanli | ekose       onluk: None ya da renk
+yapi: klasik (kulaklı, burunlu, 3,5 kafa boy) | daire (ölçülen Toi oranı: tam daire kafa, kulak ve burun yok, 2,6 kafa boy)
 Karakter sayfası (kullanıcıya göster, onay al): python3 toi.py kisi IS AD"""
 from ortak import *
 from el3 import el, POZLAR
@@ -33,12 +34,12 @@ def agiz_ciz(c, mx, my, agiz, ac=0., k=1.):
     else: raise SystemExit(f"HATA: '{agiz}' adlı ağız yok. Olanlar: gul duz uzgun kucuk ac genis o sik")
 
 class Kisi:
-    SAC = ("kel", "kisa", "yandan", "daginik", "kivircik", "kut", "uzun", "topuz", "at"); KIYAFET = ("kazak", "gomlek", "hirka", "elbise"); SAPKA = (None, "kasket", "bere", "yazma", "hasir")
+    SAC = ("kel", "kisa", "yandan", "daginik", "kivircik", "kut", "uzun", "topuz", "at"); KIYAFET = ("kazak", "gomlek", "hirka", "elbise", "kapusonlu"); YAPI = ("klasik", "daire"); SAPKA = (None, "kasket", "bere", "yazma", "hasir")
     def __init__(s, ad, yas="yetiskin", sac="kisa", sac_renk="#6B3F2A", sapka=None, sapka_renk="#C9506A", gozluk=None, biyik=None, sakal=None, kirpik=False, kupe=False, goz_renk="#33125F",
-                 kiyafet="kazak", renk="#3F8FA8", desen="duz", desen_renk="#FFF1D8", ic_renk="#FBEBCB", onluk=None, alt="#54466E", ayakkabi="#5A3425"):
-        for deger, liste, soz in ((yas, YUZ, "yas"), (sac, s.SAC, "sac"), (kiyafet, s.KIYAFET, "kiyafet"), (sapka, s.SAPKA, "sapka"), (desen, ("duz", "cizgili", "puanli", "ekose"), "desen")):
+                 kiyafet="kazak", renk="#3F8FA8", desen="duz", desen_renk="#FFF1D8", ic_renk="#FBEBCB", onluk=None, alt="#54466E", ayakkabi="#5A3425", yapi="klasik"):
+        for deger, liste, soz in ((yas, YUZ, "yas"), (sac, s.SAC, "sac"), (kiyafet, s.KIYAFET, "kiyafet"), (yapi, s.YAPI, "yapi"), (sapka, s.SAPKA, "sapka"), (desen, ("duz", "cizgili", "puanli", "ekose"), "desen")):
             if deger not in liste: raise SystemExit(f"HATA: {ad}: {soz}='{deger}' yok. Olanlar: {', '.join(map(str, liste))}")
-        s.__dict__.update({k: v for k, v in locals().items() if k not in ("s", "deger", "liste", "soz")}); s.sg, s.si = koyu(sac_renk, .38), acik(sac_renk); s.rg = koyu(renk); s.manset = (ic_renk, koyu(ic_renk, .16)) if kiyafet in ("hirka", "gomlek") else None
+        s.__dict__.update({k: v for k, v in locals().items() if k not in ("s", "deger", "liste", "soz")}); s.sg, s.si = koyu(sac_renk, .38), acik(sac_renk); s.rg = koyu(renk); s.manset = (ic_renk, koyu(ic_renk, .16)) if kiyafet in ("hirka", "gomlek") else None; s.dar = .72 if yapi == "daire" else 1.
     # ---------------- kafa ----------------
     def _arka_sac(s, c, dx, dy, sal):
         K, G, I = s.sac_renk, s.sg, s.si; g = (-10, -10, G, .85, .8)
@@ -80,6 +81,7 @@ class Kisi:
     def kafa(s, c, x, y, o=1, a=0, yaw=0, pitch=0, kapak=.32, kirp=0, kas=0, kasR=None, bak=(0, 0), agiz="gul", ac=0., sal=0., ayik=0., arka=0):
         """x,y kafa merkezi, yarıçap 100*o. yaw/pitch -1..1: sağa/aşağı dönüş. kapak 0 açık, .5 yarı inik. bak: göz yönü. ayik=1 yalnız gerçek şaşkınlıkta. arka=1 ense."""
         kapak = min(kapak + .15 * (1 - ayik), .72) if not ayik else kapak; not_("kafa", c, x, y, kim=s.ad, o=o, kapak=kapak, bak=tuple(bak), ayik=ayik, arka=arka); kasR = kas if kasR is None else kasR
+        if s.yapi == "daire": return s._daire_kafa(c, x, y, o, a, yaw, pitch, kapak, kirp, kas, kasR, bak, agiz, ac, sal, arka)
         c.it(x, y, o, a); dx, dy = yaw * 35, pitch * 24; s._arka_sac(c, dx, dy, sal)
         for q in (-1, 1):
             if s.sac in ("uzun", "kut") or s.sapka == "yazma": break
@@ -124,6 +126,33 @@ class Kisi:
             if s.yas == "yasli": c.sekil(uzuv([(gx - q * 20, ky + 5 + 2 * ks), (gx - q * 3, ky - 3 - 2 * ks), (gx + q * 20, ky + 4)], [4, 6, 3]), acik(s.sac_renk, .3), ink=c.ink * .65)
             else: c.cizgi([(gx - q * 16, ky + 3 - 3 * ks), (gx, ky - 5 - 1.5 * ks), (gx + q * 16, ky + 3)], 6 if not s.kirpik else 5.2, kr)
         c.cik()
+    def _daire_kafa(s, c, x, y, o, a, yaw, pitch, kapak, kirp, kas, kasR, bak, agiz, ac, sal, arka):
+        """Ölçülen oran (referans/olculer.md): kafa yarıçapı 100; gözler merkezden .32 yana, kaş .16 yukarıda, ağız .46 aşağıda; dönünce yüz bütünüyle kayar."""
+        c.it(x, y, o, a); dx, dy = yaw * 62, pitch * 26; yuz = elips(0, 0, 100, 100, n=72); s._arka_sac(c, dx * .5, dy, sal)
+        if arka:
+            kel = s.sac == "kel"; c.sekil(yuz, TEN if kel else s.sac_renk, golge=(-9, -10, TEN_G if kel else s.sg, .85, .9), ic=None if kel else (lambda: tel(c, [[(q * 8 + d, -92), (q * 40 + d, -20), (q * 34 + d, 92)] for q in (-1, 1) for d in (0, q * 26)], s.sg))); s._sapka(c, 0, 0); c.cik(); return
+        c.sekil(yuz, TEN, golge=(-11 if yaw >= 0 else 11, -9, TEN_G, .95, .9), hacim=.6)
+        if s.sakal: c.sekil(blob([(-97, 10), (-70, 26 + dy), (-34 + dx * .7, 34 + dy), (dx * .8, 30 + dy), (34 + dx * .7, 34 + dy), (70, 26 + dy), (97, 10), (92, 58), (58, 100), (0, 116), (-58, 100), (-92, 58)]), s.sakal, golge=(-8, -10, koyu(s.sakal, .3), .8, .9))
+        c.kirp([yuz]); G = []
+        for q in (-1, 1):
+            u = 1 - .26 * max(0, q * yaw); gx = dx + q * 33 * u; G.append((q, gx, u, kas if q < 0 else kasR))
+            if s.yas != "yetiskin": c.dolgu(elips(gx + q * 13 * u, 38 + dy, 17 * u, 10), ("r", gx + q * 13 * u, 38 + dy, 17, "#FF8FB3", "#FF8FB300"), .5)
+            if s.yas == "yasli": [c.cizgi([(gx + q * (26 + 3 * k) * u, 6 + k * 11 + dy), (gx + q * (39 + 3 * k) * u, 1 + k * 14 + dy)], 2.2, "#9C84C9", .6, incel=.4) for k in range(3)]
+        w, h = {"cocuk": (20, 30), "yetiskin": (19, 28), "yasli": (18, 25)}[s.yas]; ey = 10 + dy; kr = MUR if s.sac == "kel" else koyu(s.sac_renk, .62)
+        for q, gx, u, ks in G: goz(c, gx, ey, w * u, h, max(kapak - .10 * max(ks, 0), .02), (bak[0] * .6, bak[1]), kirp, q, s.goz_renk, kirpik=int(s.kirpik), egim=.02)
+        if s.gozluk:
+            KG = koyu(s.gozluk, .55)
+            for q, gx, u, _ in G:
+                p = elips(gx, ey, 29 * u, 29)
+                for en, cr in ((7.5, KG), (3.6, s.gozluk)): c.cizgi(np.vstack([p, p[:1]]), en, cr, egrisel=False); c.cizgi([(gx + q * 29 * u, ey - 4), (q * 100, -4)], en * .66, cr)
+            c.cizgi([(G[0][1] + 29 * G[0][2], ey - 3), (G[1][1] - 29 * G[1][2], ey - 3)], 5, KG)
+        mx, my = dx * 1.05, 46 + dy + (8 if s.biyik else 0); agiz_ciz(c, mx, my, agiz, ac, .82)
+        if s.biyik: [c.sekil(blob([(mx - q * 3, my - 19), (mx + q * 22, my - 20), (mx + q * 44, my - 6), (mx + q * 24, my - 1), (mx - q * 3, my - 8)]), s.biyik, ink=c.ink * .8, golge=(-3, -4, koyu(s.biyik, .25), .85, .8)) for q in (-1, 1)]
+        c.birak()
+        if s.sac != "kel" and s.sapka in (None, "hasir"): s._on_sac(c, dx * .8, dy, sal)
+        s._sapka(c, dx * .6, dy); c.kirp([yuz])
+        for q, gx, u, ks in G: ky = -26 + dy - ks * 13 - (6 if s.gozluk else 0); c.cizgi([(gx - q * 17 * u, ky + 5 - 5 * max(-ks, -.4) * -1), (gx, ky - 2 - 2 * max(ks, 0)), (gx + q * 17 * u, ky + 1)], 10.5, kr)
+        c.birak(); c.cik()
     # ---------------- gövde ----------------
     def _desen(s, c, boy):
         D = s.desen_renk
@@ -132,7 +161,8 @@ class Kisi:
         elif s.desen == "ekose": [c.cizgi([(-125 + i * 36, 0), (-125 + i * 36, boy + 30)], 8, D, .35) for i in range(8)]; [c.cizgi([(-150, 30 + j * 36), (150, 30 + j * 36)], 8, D, .35) for j in range(int(boy / 36) + 1)]
     def govde(s, c, boy=300, nef=0.):
         """Orijin boyun dibi (kafa merkezinin 112 altı). Omuz y=10, etek boy kadar aşağıda."""
-        n = nef * 2; R, G = s.renk, s.rg; k = {"cocuk": .80, "yetiskin": .92, "yasli": 1.04}[s.yas]; g = (-8, -8, G, .8, .85); IG = koyu(s.ic_renk, .16)
+        n = nef * 2; R, G = s.renk, s.rg; k = {"cocuk": .80, "yetiskin": .92, "yasli": 1.04}[s.yas] * s.dar; g = (-8, -8, G, .8, .85); IG = koyu(s.ic_renk, .16)
+        if s.kiyafet == "kapusonlu": c.sekil(blob([(-74 * k, 26), (-88 * k, -14), (-58 * k, -46), (0, -54), (58 * k, -46), (88 * k, -14), (74 * k, 26), (0, 34)]), R, golge=(-6, -8, G, .8, .9))  # sırttaki kapüşon
         c.sekil(blob([(-21, -24), (21, -24), (23, 14), (-23, 14)]), TEN, golge=(0, 14, TEN_G, .95, .6)); et = 1.45 if s.kiyafet == "elbise" else 1.08
         def F(x0=0): return blob([(-32 * k, -4), (0, 8), (32 * k, -4), (76 * k, 8), ((100 + n) * k, 48), (98 * k, 120), (94 * k, boy * .62), (100 * k * et, boy), (0, boy + 9), (-100 * k * et, boy), (-94 * k, boy * .62), (-98 * k, 120), (-(100 + n) * k, 48), (-76 * k, 8)])
         kivrim = lambda: [c.cizgi([(q * 84 * k, 56), (q * 74 * k, 104), (q * 80 * k, 150)], 3, G, .8, incel=.4) for q in (-1, 1)]
@@ -145,21 +175,26 @@ class Kisi:
         else:
             def ic():
                 s._desen(c, boy); kivrim()
-                if s.kiyafet == "kazak": [c.cizgi([(i * 11 * k, boy - 16), (i * 11.5 * k, boy + 12)], 2.4, G, .8) for i in range(-9, 10)]; c.cizgi([(-110, boy - 19), (0, boy - 12), (110, boy - 19)], 2.8, G, .9)
+                if s.kiyafet == "kapusonlu": c.cizgi([(-52 * k, boy * .92), (-44 * k, boy * .62), (44 * k, boy * .62), (52 * k, boy * .92)], 3.2, G, .85, egrisel=False)
+                if s.kiyafet in ("kazak", "kapusonlu"): [c.cizgi([(i * 11 * k, boy - 16), (i * 11.5 * k, boy + 12)], 2.4, G, .8) for i in range(-9, 10)]; c.cizgi([(-110, boy - 19), (0, boy - 12), (110, boy - 19)], 2.8, G, .9)
                 if s.kiyafet == "gomlek": c.cizgi([(3, 14), (5, 120), (3, boy + 8)], 3, G, .95); [c.sekil(elips(-6, 48 + i * 46, 5), acik(s.renk, .75), ink=c.ink * .5) for i in range(int(boy / 46))]
                 if s.kiyafet == "elbise": [c.cizgi([(i * 30, boy * .56), (i * 44, boy + 10)], 3.4, G, .8, incel=.3) for i in range(-3, 4)]; c.cizgi([(-100, boy * .5), (0, boy * .53), (100, boy * .5)], 5, G, .8)
             c.sekil(F(), R, golge=g, ic=ic)
             if s.kiyafet == "kazak": c.sekil(blob([(-36, -15), (0, -9), (36, -15), (39, 3), (0, 13), (-39, 3)]), R, golge=(0, -5, G, .8, .8), ink=c.ink * .85, ic=lambda: [c.cizgi([(i * 7, -18), (i * 7.6, 14)], 2, G, .6) for i in range(-5, 6)])
+            elif s.kiyafet == "kapusonlu":
+                c.sekil(blob([(-54 * k, -12), (0, 2), (54 * k, -12), (44 * k, 16), (0, 30), (-44 * k, 16)]), R, golge=(0, -6, G, .8, .8), ink=c.ink * .85)
+                for q in (-1, 1): c.cizgi([(q * 17, 22), (q * 20, 50), (q * 18, 72)], 9, MUR); c.cizgi([(q * 17, 22), (q * 20, 50), (q * 18, 72)], 4.5, acik(s.renk, .55))
             elif s.kiyafet == "gomlek": [c.sekil(blob([(q * 3, 10), (q * 26, -16), (q * 44, -2), (q * 34, 30), (q * 20, 34)]), acik(s.renk, .25), golge=(-3, -4, G, .8, .8), ink=c.ink * .85) for q in (-1, 1)]
             else: c.sekil(blob([(-42, -10), (-28, -14), (0, 14), (28, -14), (42, -10), (36, 14), (0, 36), (-36, 14)]), s.ic_renk, golge=(0, -5, IG, .8, .8), ink=c.ink * .85)
         if s.onluk:
             O, OG = s.onluk, koyu(s.onluk, .22); [c.cizgi([(q * 42 * k, 62), (q * 50 * k, 4)], 10, O) for q in (-1, 1)]; c.sekil(blob([(-48 * k, 58), (0, 64), (48 * k, 58), (56 * k, 130), (84 * k, 150), (90 * k, boy * .9), (0, boy * .95), (-90 * k, boy * .9), (-84 * k, 150), (-56 * k, 130)]), O, golge=(-7, -8, OG, .8, .85), ic=lambda: c.cizgi([(-44 * k, boy * .55), (-40 * k, boy * .72), (0, boy * .76), (40 * k, boy * .72), (44 * k, boy * .55)], 3, OG, .9))
-    def omuz(s, q): """Omuz noktası (gövde orijinine göre). q: -1 sol, 1 sağ."""; k = {"cocuk": .80, "yetiskin": .92, "yasli": 1.02}[s.yas]; return (q * 82 * k, 42)
+    def omuz(s, q): """Omuz noktası (gövde orijinine göre). q: -1 sol, 1 sağ."""; k = {"cocuk": .80, "yetiskin": .92, "yasli": 1.02}[s.yas] * s.dar; return (q * 82 * k, 42)
     def kol(s, c, p, poz="tut", ayna=1, ela=0, elo=1., omuz=True):
         """p: [omuz, dirsek, bilek] ya da kısaca bilek (x, y): dirsek kendiliğinden doğru yere gelir. Gövde orijininde çağır. poz=None: el çizilmez."""
-        r = {"cocuk": (25, 23, 20), "yetiskin": (26, 24, 20), "yasli": (30, 27, 22)}[s.yas]
-        if np.ndim(p) == 1: q = 1 if ayna > 0 else -1; A = [kol_ik(s.omuz(q), p, h) for h in (-1, 1)]; p = max(A, key=lambda k: k[1][1] + 1.2 * q * k[1][0])  # dirsek aşağı ve dışarı bakar
-        kisiler.kol(c, p, r, s.renk, s.rg, s.manset, poz, ela=ela, elo=elo * (.86 if s.yas == "cocuk" else 1), ayna=ayna, omuz=omuz)
+        r = {"cocuk": (25, 23, 20), "yetiskin": (26, 24, 20), "yasli": (30, 27, 22)}[s.yas]; r = tuple(v * .88 for v in r) if s.yapi == "daire" else r
+        if np.ndim(p) == 1: q = 1 if ayna > 0 else -1; A = [kol_ik(s.omuz(q), p, h, *((73, 68) if s.yapi == "daire" else (108, 100))) for h in (-1, 1)]; p = max(A, key=lambda k: k[1][1] + 1.2 * q * k[1][0])
+        if s.yapi == "daire" and len(p) == 3 and math.dist(p[0], p[2]) > 150: not_("kol", c, *p[1], bilx=0, bily=0, ust=200, on=200, aci=90)  # daire yapıda kol 141 birim; denetim 'kol uzun' desin  # dirsek aşağı ve dışarı bakar
+        kisiler.kol(c, p, r, s.renk, s.rg, s.manset, poz, ela=ela, elo=elo * (.80 if s.yapi == "daire" else .86 if s.yas == "cocuk" else 1), ayna=ayna, omuz=omuz)
     def bel_ustu(s, c, x, y, o, a=0, boy=300, sol=None, sag=None, sol_poz="tut", sag_poz="tut", sol_ela=0, sag_ela=0, onde=None, nefes=0., **kf):
         """Yüz ve bel üstü planı. x,y kafa merkezi. sol, sag: bilek noktaları (gövde orijininde, x sola eksi, aşağı artı; kolun boyu en çok 208). onde: kollardan önce çizilecek şey (tutulan eşya)."""
         c.it(x, y + nefes * 3, o, a); c.it(0, 112); s.govde(c, boy, nefes); c.cik(); s.kafa(c, 0, 0, **kf); c.it(0, 112)
@@ -169,14 +204,14 @@ class Kisi:
         c.cik(); c.cik()
     def ayakta(s, c, K, X, Y, faz=None, r=.22, sol="yan", sag="yan", sol_poz="yumruk", sag_poz="yumruk", onde=None, nefes=0., yon=1, yer=0., **kf):
         """Odada ayakta. X,Y: tabanın 3D yeri; yer: bastığı basamağın yüksekliği (metre); ayak yere basar. sol, sag: "yan" (kol serbest), bilek noktası ya da None (çizme). faz: yürürken artan açı (faz = t * 9). r: kafa yarıçapı metre (çocuk .19). Kafanın ekran yerini ve ölçeğini döndürür."""
-        r = .185 if s.yas == "cocuk" and r == .22 else r; boy, bac = (170, 150) if s.yas == "cocuk" else (270, 258); kalca = boy - 8; fx, fy, m = K(X, Y, yer); o = r * m / 100; y = fy - (112 + kalca + bac + 9) * o
+        r = ({"cocuk": .24, "yetiskin": .31, "yasli": .29}[s.yas] if s.yapi == "daire" else .185 if s.yas == "cocuk" else r) if r == .22 else r; boy, bac = (148, 140) if s.yapi == "daire" else (170, 150) if s.yas == "cocuk" else (270, 258); kalca = boy - 8; fx, fy, m = K(X, Y, yer); o = r * m / 100; y = fy - (112 + kalca + bac + 9) * o
         u = 0 if faz is None else math.sin(faz); c.dolgu(elips(fx, fy, 120 * o, 24 * o), ("r", fx, fy, 120 * o, "#3A1A2899", "#3A1A2800"), .9); y += nefes * 2 - (0 if faz is None else abs(math.cos(faz)) * 8 * o); c.it(fx, y, o); c.it(0, 112)
         for q in (-1, 1):
-            ad = u * q; kal = 0 if faz is None else max(0, math.cos(faz) * q) * 24; c.it(0, -kal); kisiler.bacak(c, q * 34, kalca, bac, 36 if s.yas != "cocuk" else 30, s.alt, koyu(s.alt), s.ayakkabi, yon if faz is not None else q, ad * .7); c.cik()
+            ad = u * q; kal = 0 if faz is None else max(0, math.cos(faz) * q) * 24; c.it(0, -kal); kisiler.bacak(c, q * (28 if s.yapi == "daire" else 34), kalca, bac, 27 if s.yapi == "daire" else 36 if s.yas != "cocuk" else 30, s.alt, koyu(s.alt), s.ayakkabi, yon if faz is not None else q, ad * .7); c.cik()
         s.govde(c, boy, nefes); c.cik(); s.kafa(c, 0, 0, **kf); c.it(0, 112)
         if onde: onde()
         for q, p, poz in ((-1, sol, sol_poz), (1, sag, sag_poz)):
-            if isinstance(p, str): p = (q * (100 + 26 * u), 200 if s.yas == "cocuk" else 232 - 14 * abs(u))
+            if isinstance(p, str): p = (q * (70 + 24 * u), 178 - 8 * abs(u)) if s.yapi == "daire" else (q * (100 + 26 * u), 200 if s.yas == "cocuk" else 232 - 14 * abs(u))
             if p is not None: s.kol(c, p, poz, q)
         c.cik(); c.cik(); return fx, y, o
     def otur(s, c, K, X, Y, oturak=.46, sol=(-60, 168), sag=(60, 168), sol_poz="sarkik", sag_poz="sarkik", onde=None, t=0., bacak_ustune=0, nefes=0., en=.40, **kf):
