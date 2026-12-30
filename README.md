@@ -4,6 +4,48 @@
 
 Bu kareler [bu videodan](https://www.youtube.com/watch?v=6HUjjCMWsew). Aynı araçla kendi hikâyeni filme çevirebilirsin. Çizim bilmen gerekmez, kod yazmayı yapay zekâ üstlenir.
 
+## Tek mesajla başla
+
+Acelen varsa yalnız bunu yap: bilgisayarında komut çalıştırabilen bir yapay zekâ aç (biz [Claude Code](https://claude.com/claude-code) kullandık) ve aşağıdaki mesajı olduğu gibi yapıştır. Kurulumu kendi yapar, sana sırayla soru sorar, her önemli yerde durup onayını bekler.
+
+```
+Benimle baştan sona Toi tarzı kısa bir animasyon filmi yap. Kod bilmiyorum, teknik işleri sen yap, benimle sade Türkçe konuş.
+
+HAZIRLIK
+- Şu depoyu bilgisayarıma indir ve klasörün içinde çalış: https://github.com/sidequesttr/toi-tarzi-video
+- BASLA.md dosyasını baştan sona oku, kurulumu yap. Python yoksa nasıl kuracağımı anlat ve bekle.
+
+SIRAYLA İLERLE. "DUR" yazan yerde bana göster, onayımı almadan devam etme.
+1. Fikir: Aklımda bir fikir var mı diye sor. Yoksa referans/hikaye.md dosyasına göre "Ya ... olsaydı?" ile başlayan 5 özgün fikir ver. DUR.
+2. Senaryo: Seçtiğim fikirden 30-45 saniyelik senaryo yaz, her cümle ayrı satırda olsun. DUR.
+3. Ses: Kendi sesimi mi kaydedeceğimi, Google AI Studio'da mı üreteceğimi sor, nasıl yapacağımı adım adım anlat. Ses dosyasını benden bekle. DUR.
+4. Sahne listesi: İşi aç, listeyi doldur, tablo olarak göster. DUR.
+5. Karakterler: Nasıl görünsünler diye sor, karakter sayfalarını çiz. DUR.
+6. İlk 3 sahne: Bir geniş, bir yüz, bir el ya da eşya sahnesi çiz. DUR.
+7. Kalan sahneler: Hepsini çiz, denetim TEMİZ diyene kadar düzelt.
+8. Video: Videoyu çıkar, göz listesini doldur, HAYIR çıkanları düzelt. Bitince mp4 dosyasının yerini söyle.
+
+KURALLAR
+- Çizdiğin her resmi aç ve gözünle bak. Bakmadığın şeye "oldu" deme.
+- Toi'nin karakterini, hikâyesini, repliğini kullanma. Her şey özgün olsun.
+- Beğendiğim ve beğenmediğim şeyleri işin notlar.md dosyasına yaz.
+- Hata çıkarsa BASLA.md sonundaki tabloya bak ve kendin çöz. Çözemezsen bana sade bir dille anlat.
+
+Şimdi hazırlıkla başla, sonra 1. adımı sor.
+```
+
+**Yarıda kalırsa** aynı klasörde şunu yaz:
+
+```
+BASLA.md dosyasını oku, "Yarım kalan iş" bölümünden başla. Hangi iş olduğunu bulmak için "python3 toi.py isler" çalıştır, nerede kaldığımızı söyle ve devam et.
+```
+
+Her adımda ne olduğunu anlamak ya da adım adım kendin ilerlemek istersen aşağıdan devam et.
+
+---
+
+## Adım adım rehber
+
 **Kısaca iş bölümü:**
 
 | Sen | Yapay zekâ ve bu klasör |
